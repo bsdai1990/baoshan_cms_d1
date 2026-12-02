@@ -11,9 +11,11 @@ import type { Product, ProductCategory } from "@/types";
 export default function ProductListDemoClient({
   categories,
   products,
+  basePath = "/products-demo",
 }: {
   categories: ProductCategory[];
   products: Product[];
+  basePath?: string;
 }) {
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get("category") ?? "";
@@ -62,7 +64,7 @@ export default function ProductListDemoClient({
               </div>
               <nav className="mt-5 space-y-1">
                 <Link
-                  href="/products-demo"
+                  href={basePath}
                   className={`flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm transition-colors ${
                     !categorySlug ? "bg-blue-700 text-white" : "text-slate-600 hover:bg-slate-100"
                   }`}
@@ -73,7 +75,7 @@ export default function ProductListDemoClient({
                 {categories.map((category) => (
                   <Link
                     key={category.id}
-                    href={`/products-demo?category=${category.slug}`}
+                    href={`${basePath}?category=${category.slug}`}
                     className={`flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm transition-colors ${
                       categorySlug === category.slug
                         ? "bg-blue-700 text-white"
