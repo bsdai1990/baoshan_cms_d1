@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { ArrowRight, Grid3X3, Layers3, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Layers3, Search, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -49,70 +49,9 @@ export default function ProductListDemoClient({
     });
   }, [categorySlug, keyword, products]);
 
-  const featuredCategories = categories.slice(0, 6);
 
   return (
     <div className="bg-slate-50 text-slate-950">
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_30%),radial-gradient(circle_at_85%_10%,rgba(34,211,238,0.24),transparent_28%),linear-gradient(135deg,#020617_0%,#0f172a_54%,#082f49_100%)]" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-4 py-2 text-sm text-cyan-100 backdrop-blur">
-              <Grid3X3 size={16} />
-              Product Catalog
-            </div>
-            <h1 className="mt-6 text-4xl sm:text-5xl font-bold tracking-tight">
-              Optical products, organized for faster selection.
-            </h1>
-            <p className="mt-5 text-lg text-slate-300 leading-relaxed">
-              Browse optical transceivers, AOC, DAC and connectivity products by category, application and product type.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              [String(products.length), "Catalog Products"],
-              [String(categories.length), "Product Categories"],
-              ["WebP", "Optimized Thumbnails"],
-              ["1:1", "Clean Image Ratio"],
-            ].map(([value, label]) => (
-              <div key={label} className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur">
-                <div className="text-2xl font-bold">{value}</div>
-                <div className="mt-1 text-xs text-slate-300">{label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex gap-3 overflow-x-auto pb-1">
-            <Link
-              href="/products-demo"
-              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                !categorySlug ? "bg-slate-950 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              All Products <span className="opacity-70">{products.length}</span>
-            </Link>
-            {featuredCategories.map((category) => (
-              <Link
-                key={category.id}
-                href={`/products-demo?category=${category.slug}`}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  categorySlug === category.slug
-                    ? "bg-slate-950 text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                {category.name} <span className="opacity-70">{categoryCounts.get(category.slug) ?? 0}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid lg:grid-cols-[280px_1fr] gap-8">
           <aside className="hidden lg:block">
