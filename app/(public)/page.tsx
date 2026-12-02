@@ -1,325 +1,253 @@
-﻿import { getPublicArticles as getArticles, getPublicBanners as getBanners, getPublicProducts as getProducts } from "@/lib/public-data";
-import { getProductThumbnailUrl } from "@/lib/product-image";
-import Link from "next/link";
+﻿import { ArrowRight, Layers3, Sparkles } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, CheckCircle, Phone } from "lucide-react";
-import { format } from "date-fns";
-import { enUS } from "date-fns/locale/en-US";
+import Link from "next/link";
 
-export const revalidate = 60;
+import {
+  getPublicArticles,
+  getPublicBanners,
+  getPublicProductCategories,
+  getPublicProducts,
+} from "@/lib/public-data";
+import { getProductThumbnailUrl } from "@/lib/product-image";
 
-export default async function HomePage() {
-  const [banners, products, articles] = await Promise.all([
-    getBanners({ activeOnly: true }),
-    getProducts({ publishedOnly: true, featuredOnly: true, limit: 6 }),
-    getArticles({ publishedOnly: true, limit: 3 }),
-  ]);
+export const metadata: Metadata = {
+  title: "Baoshan Optical - Professional Optical Communication Products",
+  description: "Optical transceivers, AOC, DAC and connectivity products for modern carrier, data center and enterprise networks.",
+};
 
-  const advantages = [
-    "20+ years of professional experience in optical communication industry",
-    "ISO 9001:2015 quality management system certified",
-    "Independent R&D and production, quality assurance",
-    "Nationwide service network covering 80+ cities",
-    "Professional after-sales technical support team",
-    "Products comply with ITU-T/IEC international standards",
-  ];
+export const revalidate = false;
 
-  const stats = [
-    { value: "20+", label: "Years of Experience" },
-    { value: "500+", label: "Product Models" },
-    { value: "1000+", label: "Clients Served" },
-    { value: "80+", label: "Cities Covered" },
-  ];
+const gradients = [
+  "from-blue-600 to-cyan-500",
+  "from-indigo-600 to-blue-500",
+  "from-cyan-600 to-teal-500",
+  "from-sky-600 to-indigo-500",
+  "from-blue-700 to-slate-600",
+  "from-violet-600 to-blue-500",
+];
+
+
+export default function HomePage() {
+  const banners = getPublicBanners({ activeOnly: true });
+  const categories = getPublicProductCategories();
+  const products = getPublicProducts({ publishedOnly: true });
+  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
+  const articles = getPublicArticles({ publishedOnly: true, limit: 3 });
+  const heroBanner = banners[0];
+
+  const categoryCards = categories.slice(0, 6).map((category, index) => ({
+    ...category,
+    count: products.filter((product) => product.category?.slug === category.slug).length,
+    gradient: gradients[index % gradients.length],
+  }));
+
+  const heroProducts = featuredProducts.slice(0, 3);
 
   return (
-    <>
-      {/* Hero Banner */}
-      <section className="relative bg-blue-900 text-white overflow-hidden">
-        {banners.length > 0 ? (
-          <div className="relative">
-            {banners.slice(0, 1).map((banner) => (
-              <div key={banner.id} className="relative">
-                {banner.image_url &&
-                !banner.image_url.startsWith("/images/") ? (
-                  <Image
-                    src={banner.image_url}
-                    alt={banner.title}
-                    width={1920}
-                    height={600}
-                    className="w-full h-[480px] object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-[480px] bg-gradient-to-r from-blue-900 via-blue-800 to-cyan-800" />
-                )}
-                <div className="absolute inset-0 bg-black/40 flex items-center">
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-4 max-w-2xl">
-                      {banner.title}
-                    </h1>
-                    {banner.subtitle && (
-                      <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-xl">
-                        {banner.subtitle}
-                      </p>
-                    )}
-                    {banner.link_url && (
+    <div className="bg-slate-950 text-white">
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_32%),radial-gradient(circle_at_80%_20%,rgba(34,211,238,0.28),transparent_26%),linear-gradient(135deg,#020617_0%,#0f172a_48%,#082f49_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950 to-transparent" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-4 py-2 text-sm text-cyan-100 backdrop-blur">
+                <Sparkles size={16} />
+                Optical communication products for modern networks
+              </div>
+              <h1 className="mt-7 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                Build faster, cleaner and more reliable optical networks.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg text-slate-300 leading-relaxed">
+                {heroBanner?.subtitle ??
+                  "Baoshan Optical provides optical transceivers, AOC, DAC and connectivity products for carriers, data centers and enterprise networks."}
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 hover:bg-cyan-300 transition-colors"
+                >
+                  Explore Products <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-colors"
+                >
+                  Get a Quote
+                </Link>
+              </div>
+
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
+                {[
+                  ["20+", "Years Experience"],
+                  [String(products.length), "Catalog Products"],
+                  [String(categories.length), "Core Categories"],
+                  ["Global", "Supply Capability"],
+                ].map(([value, label]) => (
+                  <div key={label} className="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur">
+                    <div className="text-2xl font-bold text-white">{value}</div>
+                    <div className="mt-1 text-xs text-slate-300">{label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -inset-6 rounded-[2rem] bg-cyan-400/20 blur-3xl" />
+              <div className="relative rounded-[2rem] border border-white/10 bg-white/10 p-4 shadow-2xl backdrop-blur-xl">
+                <div className="rounded-[1.5rem] bg-slate-900/90 p-4">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div>
+                      <div className="text-sm text-slate-400">Featured Modules</div>
+                      <div className="font-semibold">High-performance portfolio</div>
+                    </div>
+                    <div className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs text-emerald-300">In Stock</div>
+                  </div>
+                  <div className="mt-4 grid gap-4">
+                    {heroProducts.map((product) => (
                       <Link
-                        href={banner.link_url}
-                        className="inline-flex items-center bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
+                        key={product.id}
+                        href={`/products/${product.slug}`}
+                        className="group flex items-center gap-4 rounded-2xl bg-white p-3 text-slate-900 transition-transform hover:-translate-y-1"
                       >
-                        {banner.link_text || "Learn More"}
-                        <ArrowRight className="ml-2" size={18} />
+                        <div className="relative h-20 w-20 overflow-hidden rounded-xl bg-slate-100">
+                          {product.image_url ? (
+                            <Image
+                              src={getProductThumbnailUrl(product.image_url) ?? product.image_url}
+                              alt={product.name}
+                              fill
+                              sizes="80px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="h-full w-full bg-gradient-to-br from-blue-100 to-cyan-100" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate font-semibold group-hover:text-blue-700">{product.name}</div>
+                          <div className="mt-1 truncate text-sm text-slate-500">{product.category?.name}</div>
+                        </div>
+                        <ArrowRight className="text-slate-400 group-hover:text-blue-700" size={18} />
                       </Link>
-                    )}
+                    ))}
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="relative">
-            <div className="w-full h-[480px] bg-gradient-to-r from-blue-900 via-blue-800 to-cyan-800" />
-            <div className="absolute inset-0 bg-black/40 flex items-center">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <h1 className="text-4xl md:text-5xl font-bold mb-4 max-w-2xl">
-                  Leading Optical Communication Solutions
-                </h1>
-                <p className="text-lg md:text-xl text-blue-100 mb-8 max-w-xl">
-                  Specializing in optical fibers, cables, optical modules and system integration, serving global customers
-                </p>
-                <Link
-                  href="/products"
-                  className="inline-flex items-center bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
-                >
-                  View Products
-                  <ArrowRight className="ml-2" size={18} />
-                </Link>
-              </div>
             </div>
           </div>
-        )}
+        </div>
       </section>
 
-      {/* Stats Bar */}
-      <section className="bg-blue-700 text-white py-4">
+      <section className="bg-slate-950 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            {stats.map((stat, index) => (
-              <div key={index}>
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <div className="text-sm text-blue-200">{stat.label}</div>
-              </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Product Categories</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight">Browse by network requirement</h2>
+            </div>
+            <Link href="/products" className="inline-flex items-center gap-2 text-cyan-300 hover:text-cyan-200">
+              View all categories <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {categoryCards.map((category) => (
+              <Link
+                key={category.id}
+                href={`/products?category=${category.slug}`}
+                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-all hover:-translate-y-1 hover:bg-white/[0.08]"
+              >
+                <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${category.gradient}`}>
+                  <Layers3 size={22} />
+                </div>
+                <h3 className="mt-5 text-xl font-semibold group-hover:text-cyan-200">{category.name}</h3>
+                <p className="mt-3 min-h-12 text-sm text-slate-400">
+                  {category.description ?? "Explore reliable products designed for optical communication applications."}
+                </p>
+                <div className="mt-5 flex items-center justify-between text-sm">
+                  <span className="text-slate-300">{category.count} products</span>
+                  <span className="inline-flex items-center gap-1 text-cyan-300">
+                    Explore <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-16 bg-gray-50">
+      <section className="bg-white py-20 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-900">Featured Products</h2>
-            <p className="mt-2 text-gray-500">
-              Professional quality, covering all optical communication application scenarios
+          <div className="text-center max-w-3xl mx-auto">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured Products</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight">Clean product cards for faster decision-making</h2>
+            <p className="mt-4 text-slate-500">
+              Product cards use compressed square thumbnails, clear categories and short descriptions for a modern catalog experience.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((product) => (
+
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredProducts.map((product) => (
               <Link
                 key={product.id}
                 href={`/products/${product.slug}`}
-                className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
+                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
+                <div className="relative aspect-square bg-gradient-to-br from-slate-50 to-blue-50">
                   {product.image_url ? (
-                    <Image
+                    <img
                       src={getProductThumbnailUrl(product.image_url) ?? product.image_url}
                       alt={product.name}
-                      width={400}
-                      height={400}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  ) : (
-                    <span className="text-5xl text-blue-200">📡</span>
-                  )}
+                  ) : null}
                 </div>
-                <div className="p-4">
+                <div className="p-5">
                   {product.category && (
-                    <span className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
                       {product.category.name}
                     </span>
                   )}
-                  <h3 className="font-semibold text-gray-900 mt-2 group-hover:text-blue-700 transition-colors">
-                    {product.name}
-                  </h3>
-                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">
-                    {product.summary}
-                  </p>
-                  <div className="mt-3 flex items-center text-blue-600 text-sm font-medium">
-                    View Details
-                    <ArrowRight className="ml-1" size={14} />
+                  <h3 className="mt-3 line-clamp-1 text-lg font-semibold group-hover:text-blue-700">{product.name}</h3>
+                  {product.summary && <p className="mt-2 line-clamp-2 text-sm text-slate-500">{product.summary}</p>}
+                  <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">
+                    View details <ArrowRight size={14} />
                   </div>
                 </div>
               </Link>
             ))}
           </div>
-          <div className="text-center mt-8">
-            <Link
-              href="/products"
-              className="inline-flex items-center border-2 border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white px-6 py-2 rounded-lg font-semibold transition-colors"
-            >
-              View All Products
-              <ArrowRight className="ml-2" size={18} />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 bg-white">
+      <section className="bg-white py-20 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                Why Choose Us?
-              </h2>
-              <p className="text-gray-600 mb-6">
-                With over 20 years in the optical communication industry, we have earned the trust of numerous domestic and international customers through our professional technology accumulation, strict quality control and comprehensive service system.
-              </p>
-              <ul className="space-y-3">
-                {advantages.map((advantage, index) => (
-                  <li key={index} className="flex items-start space-x-3">
-                    <CheckCircle className="text-green-500 flex-shrink-0 mt-0.5" size={20} />
-                    <span className="text-gray-700">{advantage}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/about"
-                className="inline-flex items-center mt-6 text-blue-700 font-semibold hover:text-blue-900"
-              >
-                Learn More
-                <ArrowRight className="ml-1" size={16} />
-              </Link>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Insights</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight">Latest industry updates</h2>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white rounded-lg p-4 shadow-sm">
-                  <div className="text-2xl mb-2">🏭</div>
-                  <div className="font-semibold text-gray-900 text-sm">
-                    Independent Production
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    Modern production base, strictly controlling every process
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 shadow-sm">
-                  <div className="text-2xl mb-2">🔬</div>
-                  <div className="font-semibold text-gray-900 text-sm">
-                    R&D Strength
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    Professional R&D team, continuous technological innovation
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 shadow-sm">
-                  <div className="text-2xl mb-2">✅</div>
-                  <div className="font-semibold text-gray-900 text-sm">
-                    Quality Certification
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    ISO 9001 / CE / RoHS and other international certifications
-                  </div>
-                </div>
-                <div className="bg-white rounded-lg p-4 shadow-sm">
-                  <div className="text-2xl mb-2">🚚</div>
-                  <div className="font-semibold text-gray-900 text-sm">
-                    Fast Delivery
-                  </div>
-                  <div className="text-xs text-gray-500 mt-1">
-                    Sufficient inventory, supporting rapid response and delivery
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Latest News */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900">Latest News</h2>
-              <p className="text-gray-500 mt-1">Industry updates, technology frontiers</p>
-            </div>
-            <Link
-              href="/news"
-              className="text-blue-700 hover:text-blue-900 font-medium flex items-center"
-            >
-              More News
-              <ArrowRight className="ml-1" size={16} />
+            <Link href="/news" className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900">
+              More news <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {articles.map((article) => (
-              <Link
-                key={article.id}
-                href={`/news/${article.slug}`}
-                className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
-              >
-                <div className="h-40 bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center">
-                  <span className="text-4xl">📰</span>
+              <Link key={article.id} href={`/news/${article.slug}`} className="rounded-3xl border border-slate-200 p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div className="text-sm text-slate-400">
+                  {article.published_at ? new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "News"}
                 </div>
-                <div className="p-4">
-                  {article.published_at && (
-                    <div className="text-xs text-gray-400 mb-1">
-                      {format(new Date(article.published_at), "MMMM d, yyyy", {
-                        locale: enUS,
-                      })}
-                    </div>
-                  )}
-                  <h3 className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 mt-2 line-clamp-2">
-                    {article.summary}
-                  </p>
-                </div>
+                <h3 className="mt-4 line-clamp-2 text-lg font-semibold hover:text-blue-700">{article.title}</h3>
+                {article.summary && <p className="mt-3 line-clamp-3 text-sm text-slate-500">{article.summary}</p>}
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-blue-800 text-white py-14">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">
-            Ready to Work with Us?
-          </h2>
-          <p className="text-blue-200 mb-8 text-lg">
-            Contact our sales team for product quotes and technical support
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
-            >
-              <Phone className="mr-2" size={18} />
-              Contact Now
-            </Link>
-            <Link
-              href="/products"
-              className="inline-flex items-center border-2 border-white text-white hover:bg-white hover:text-blue-800 px-8 py-3 rounded-lg font-semibold transition-colors"
-            >
-              Browse Products
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
-
 
