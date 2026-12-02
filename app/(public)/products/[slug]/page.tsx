@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getPublicProductBySlug as getProductBySlug, getPublicProducts as getProducts } from "@/lib/public-data";
+import { getProductThumbnailUrl } from "@/lib/product-image";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -165,7 +166,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                     {rp.image_url ? (
                       <Image
-                        src={rp.image_url}
+                        src={getProductThumbnailUrl(rp.image_url) ?? rp.image_url}
                         alt={rp.name}
                         width={300}
                         height={300}

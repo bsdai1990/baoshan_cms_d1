@@ -37,16 +37,19 @@ jobs:
       - name: Generate public snapshot from D1
         run: npm run generate:public-data
 
-      - name: Commit snapshot if changed
+      - name: Generate product thumbnails
+        run: npm run generate:product-thumbnails
+
+      - name: Commit snapshot and thumbnails if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/public-data.json; then
-            git add data/public-data.json
-            git commit -m "Refresh public data snapshot"
+          if ! git diff --quiet -- data/public-data.json public/uploads/products/thumbs; then
+            git add data/public-data.json public/uploads/products/thumbs
+            git commit -m "Refresh public data snapshot and thumbnails"
             git push
           else
-            echo "No snapshot changes to commit."
+            echo "No snapshot or thumbnail changes to commit."
           fi
 
       - name: Build Cloudflare bundle

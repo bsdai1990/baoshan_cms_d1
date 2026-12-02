@@ -1,4 +1,5 @@
 ﻿import { getPublicArticles as getArticles, getPublicBanners as getBanners, getPublicProducts as getProducts } from "@/lib/public-data";
+import { getProductThumbnailUrl } from "@/lib/product-image";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle, Phone } from "lucide-react";
@@ -131,7 +132,7 @@ export default async function HomePage() {
                 <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                   {product.image_url ? (
                     <Image
-                      src={product.image_url}
+                      src={getProductThumbnailUrl(product.image_url) ?? product.image_url}
                       alt={product.name}
                       width={400}
                       height={400}

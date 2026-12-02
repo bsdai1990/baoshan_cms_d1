@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
 import type { Product, ProductCategory } from "@/types";
+import { getProductThumbnailUrl } from "@/lib/product-image";
 
 export default function ProductListClient({
   categories,
@@ -87,7 +88,7 @@ export default function ProductListClient({
                   <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                     {product.image_url ? (
                       <Image
-                        src={product.image_url}
+                        src={getProductThumbnailUrl(product.image_url) ?? product.image_url}
                         alt={product.name}
                         width={300}
                         height={300}
