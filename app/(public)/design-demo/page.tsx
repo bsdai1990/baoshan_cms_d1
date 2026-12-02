@@ -1,4 +1,4 @@
-﻿import { ArrowRight, CheckCircle2, Cpu, Factory, Globe2, Layers3, ShieldCheck, Sparkles, Truck } from "lucide-react";
+﻿import { ArrowRight, Layers3, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -27,29 +27,12 @@ const gradients = [
   "from-violet-600 to-blue-500",
 ];
 
-const solutionCards = [
-  {
-    icon: Cpu,
-    title: "Data Center Interconnect",
-    text: "High-speed optical modules, AOC and DAC solutions for scalable cloud infrastructure.",
-  },
-  {
-    icon: Globe2,
-    title: "Carrier Transmission",
-    text: "Stable long-distance optical links for metro, backbone and access network deployments.",
-  },
-  {
-    icon: Factory,
-    title: "Enterprise Networks",
-    text: "Reliable connectivity products for campus, industrial and enterprise switching systems.",
-  },
-];
 
 export default function DesignDemoPage() {
   const banners = getPublicBanners({ activeOnly: true });
   const categories = getPublicProductCategories();
   const products = getPublicProducts({ publishedOnly: true });
-  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
+  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 3 });
   const articles = getPublicArticles({ publishedOnly: true, limit: 3 });
   const heroBanner = banners[0];
 
@@ -239,43 +222,6 @@ export default function DesignDemoPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-20 text-slate-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Why Baoshan Optical</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight">Built for reliable supply and technical confidence</h2>
-              <div className="mt-8 grid gap-4">
-                {[
-                  "Broad product coverage across transceivers, AOC and DAC cables.",
-                  "Stable performance for carrier, data center and enterprise applications.",
-                  "Fast response for product selection, quotation and technical support.",
-                  "Static product catalog with optimized thumbnails for better browsing speed.",
-                ].map((item) => (
-                  <div key={item} className="flex gap-3 rounded-2xl bg-white p-4 shadow-sm">
-                    <CheckCircle2 className="mt-0.5 text-emerald-500" size={20} />
-                    <span className="text-slate-600">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {[
-                { icon: ShieldCheck, title: "Quality Control", text: "Consistent optical performance and compatibility checks." },
-                { icon: Truck, title: "Fast Delivery", text: "Catalog-driven products for quick quotation and fulfillment." },
-                ...solutionCards.slice(0, 2),
-              ].map((card) => (
-                <div key={card.title} className="rounded-3xl bg-white p-6 shadow-sm">
-                  <card.icon className="text-blue-700" size={28} />
-                  <h3 className="mt-5 font-semibold">{card.title}</h3>
-                  <p className="mt-2 text-sm text-slate-500">{card.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-white py-20 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -301,22 +247,6 @@ export default function DesignDemoPage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 px-4 py-20">
-        <div className="max-w-5xl mx-auto overflow-hidden rounded-[2rem] bg-gradient-to-r from-blue-600 to-cyan-500 p-8 text-center shadow-2xl shadow-blue-900/30 sm:p-12">
-          <h2 className="text-3xl font-bold tracking-tight">Ready to upgrade your optical product catalog?</h2>
-          <p className="mt-4 text-blue-50">
-            This demo keeps your current CMS modules but presents them with a cleaner, faster and more contemporary storefront layout.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/products" className="rounded-full bg-white px-6 py-3 font-semibold text-blue-700 hover:bg-blue-50">
-              Browse Products
-            </Link>
-            <Link href="/contact" className="rounded-full border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10">
-              Contact Sales
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
