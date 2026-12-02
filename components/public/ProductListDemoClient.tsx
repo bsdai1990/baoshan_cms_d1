@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { ArrowRight, Layers3, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Layers3, Search } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -109,9 +109,8 @@ export default function ProductListDemoClient({
                       className="h-12 w-full rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm outline-none transition-colors focus:border-blue-500 focus:bg-white"
                     />
                   </label>
-                  <div className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-medium text-slate-600">
-                    <SlidersHorizontal size={17} />
-                    Static catalog
+                  <div className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 px-4 text-sm font-medium text-slate-600">
+                    Showing {filteredProducts.length} of {products.length}
                   </div>
                 </div>
               </div>
