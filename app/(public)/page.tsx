@@ -128,14 +128,14 @@ export default async function HomePage() {
                 href={`/products/${product.slug}`}
                 className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
               >
-                <div className="h-48 bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                   {product.image_url ? (
                     <Image
                       src={product.image_url}
                       alt={product.name}
                       width={400}
-                      height={192}
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                      height={400}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <span className="text-5xl text-blue-200">📡</span>

@@ -84,14 +84,14 @@ export default function ProductListClient({
                   href={`/products/${product.slug}`}
                   className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
                 >
-                  <div className="h-44 bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center">
+                  <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                     {product.image_url ? (
                       <Image
                         src={product.image_url}
                         alt={product.name}
                         width={300}
-                        height={176}
-                        className="w-full h-44 object-cover"
+                        height={300}
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <div className="text-sm text-blue-300">No Image</div>

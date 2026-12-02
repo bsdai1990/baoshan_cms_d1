@@ -77,14 +77,14 @@ export default async function ProductDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-            <div className="h-80 bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center">
+            <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
               {product.image_url ? (
                 <Image
                   src={product.image_url}
                   alt={product.name}
                   width={600}
-                  height={320}
-                  className="w-full h-80 object-cover"
+                  height={600}
+                  className="w-full h-full object-cover"
                 />
               ) : (
                 <div className="text-7xl text-blue-200">📡</div>
@@ -162,14 +162,14 @@ export default async function ProductDetailPage({ params }: Props) {
                   href={`/products/${rp.slug}`}
                   className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow group"
                 >
-                  <div className="h-36 bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center">
+                  <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
                     {rp.image_url ? (
                       <Image
                         src={rp.image_url}
                         alt={rp.name}
                         width={300}
-                        height={144}
-                        className="w-full h-36 object-cover"
+                        height={300}
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       <div className="text-3xl text-blue-200">📡</div>
