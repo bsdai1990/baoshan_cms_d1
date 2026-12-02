@@ -10,7 +10,7 @@
   },
   "routes": [
     {
-      "pattern": "www.ysourcetech.com",
+      "pattern": "osrotech.com",
       "custom_domain": true
     }
   ],
