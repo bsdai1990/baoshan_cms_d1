@@ -32,7 +32,7 @@ export default function DesignDemoPage() {
   const banners = getPublicBanners({ activeOnly: true });
   const categories = getPublicProductCategories();
   const products = getPublicProducts({ publishedOnly: true });
-  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 3 });
+  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
   const articles = getPublicArticles({ publishedOnly: true, limit: 3 });
   const heroBanner = banners[0];
 
