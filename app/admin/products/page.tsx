@@ -1,17 +1,26 @@
-import { Pencil, Plus } from "lucide-react";
+﻿import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import DeleteButton from "@/components/admin/DeleteButton";
+import AdminPagination from "@/components/admin/AdminPagination";
+import { parseAdminPagination, paginateItems } from "@/lib/admin-pagination";
 import { getProductCategories, getProducts } from "@/lib/cms-data";
+
+type AdminProductsPageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export const metadata: Metadata = { title: "产品管理 - 后台" };
 
-export default async function AdminProductsPage() {
+export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
+  const params = searchParams ? await searchParams : undefined;
+  const { page, pageSize } = parseAdminPagination(params);
   const [categories, products] = await Promise.all([
     getProductCategories(),
     getProducts({ includeImages: false }),
   ]);
+  const pagination = paginateItems(products, page, pageSize);
 
   return (
     <div>
@@ -38,7 +47,7 @@ export default async function AdminProductsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {products.length === 0 ? (
+              {pagination.items.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-10 text-center text-gray-400">
                     暂无产品。
@@ -48,7 +57,7 @@ export default async function AdminProductsPage() {
                   </td>
                 </tr>
               ) : (
-                products.map((product) => (
+                pagination.items.map((product) => (
                   <tr key={product.id} className="hover:bg-gray-50">
                     <td className="px-4 py-3">
                       <div className="font-medium text-gray-900">{product.name}</div>
@@ -86,6 +95,15 @@ export default async function AdminProductsPage() {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          basePath="/admin/products"
+          total={pagination.total}
+          currentPage={pagination.currentPage}
+          totalPages={pagination.totalPages}
+          pageSize={pagination.pageSize}
+          start={pagination.start}
+          end={pagination.end}
+        />
       </div>
 
       <div className="mt-8">
