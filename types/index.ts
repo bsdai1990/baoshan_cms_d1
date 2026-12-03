@@ -20,6 +20,15 @@ export interface ProductCategory {
   created_at: string;
 }
 
+export interface ProductImage {
+  id: string;
+  product_id: string;
+  image_url: string;
+  alt_text: string | null;
+  sort_order: number;
+  created_at: string;
+}
+
 export interface Product {
   id: string;
   category_id: string | null;
@@ -35,6 +44,8 @@ export interface Product {
   created_at: string;
   updated_at: string;
   category?: ProductCategory | null;
+  images?: ProductImage[];
+  image_urls?: string[];
 }
 
 export interface Article {

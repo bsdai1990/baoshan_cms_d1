@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { getPublicProductBySlug as getProductBySlug, getPublicProducts as getProducts } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
+import ProductImageViewer from "@/components/public/ProductImageViewer";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -77,21 +78,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-            <div className="aspect-square bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center overflow-hidden">
-              {product.image_url ? (
-                <Image
-                  src={product.image_url}
-                  alt={product.name}
-                  width={600}
-                  height={600}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="text-7xl text-blue-200">📡</div>
-              )}
-            </div>
-          </div>
+          <ProductImageViewer src={product.image_url} images={product.image_urls} alt={product.name} />
 
           <div className="bg-white rounded-lg shadow-sm p-6">
             {product.category && (

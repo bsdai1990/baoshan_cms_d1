@@ -89,7 +89,7 @@ export default async function ProductDetailDemoPage({ params }: Props) {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-12">
           <section>
-            <ProductImageViewer src={product.image_url} alt={product.name} />
+            <ProductImageViewer src={product.image_url} images={product.image_urls} alt={product.name} />
           </section>
 
           <section>

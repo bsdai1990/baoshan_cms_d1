@@ -8,6 +8,7 @@ import type {
   NavItem,
   Product,
   ProductCategory,
+  ProductImage,
   SiteSetting,
 } from "@/types";
 
@@ -44,6 +45,7 @@ function asStringRecord(value: unknown): Record<string, string> | null {
 
 type BannerRow = QueryRow & Banner;
 type CategoryRow = QueryRow & ProductCategory;
+type ProductImageRow = QueryRow & ProductImage;
 type ProductRow = QueryRow &
   Omit<Product, "category" | "specifications" | "is_featured" | "is_published"> & {
     specifications: unknown;
@@ -91,7 +93,19 @@ function mapCategory(row: CategoryRow): ProductCategory {
   };
 }
 
-function mapProduct(row: ProductRow): Product {
+function normalizeProductImageUrls(urls: Array<string | null | undefined>) {
+  const seen = new Set<string>();
+  return urls
+    .map((url) => url?.trim())
+    .filter((url): url is string => Boolean(url))
+    .filter((url) => {
+      if (seen.has(url)) return false;
+      seen.add(url);
+      return true;
+    });
+}
+
+function mapProduct(row: ProductRow, images: ProductImage[] = []): Product {
   const category = row.category_ref_id
     ? {
         id: row.category_ref_id,
@@ -112,6 +126,8 @@ function mapProduct(row: ProductRow): Product {
     description: row.description,
     specifications: asStringRecord(row.specifications),
     image_url: row.image_url,
+    images,
+    image_urls: normalizeProductImageUrls([row.image_url, ...images.map((image) => image.image_url)]),
     is_featured: asBoolean(row.is_featured),
     is_published: asBoolean(row.is_published),
     sort_order: Number(row.sort_order ?? 0),
@@ -154,6 +170,7 @@ export type ProductInput = {
   summary: string | null;
   description: string | null;
   image_url: string | null;
+  image_urls?: string[] | null;
   specifications: Record<string, string> | null;
   is_featured: boolean;
   is_published: boolean;
@@ -288,7 +305,38 @@ export async function getProducts(options?: {
     params
   );
 
-  return rows.map(mapProduct);
+  const imagesByProductId = await getProductImagesByProductId(rows.map((row) => row.id));
+  return rows.map((row) => mapProduct(row, imagesByProductId.get(row.id) ?? []));
+}
+
+async function getProductImagesByProductId(productIds: string[]) {
+  const uniqueIds = Array.from(new Set(productIds.filter(Boolean)));
+  const imagesByProductId = new Map<string, ProductImage[]>();
+  if (uniqueIds.length === 0) return imagesByProductId;
+
+  const placeholders = uniqueIds.map(() => "?").join(", ");
+  const rows = await queryRows<ProductImageRow[]>(
+    `SELECT id, product_id, image_url, alt_text, sort_order, created_at
+     FROM product_images
+     WHERE product_id IN (${placeholders})
+     ORDER BY product_id ASC, sort_order ASC, created_at ASC`,
+    uniqueIds
+  );
+
+  for (const row of rows) {
+    const list = imagesByProductId.get(row.product_id) ?? [];
+    list.push({
+      id: row.id,
+      product_id: row.product_id,
+      image_url: row.image_url,
+      alt_text: row.alt_text,
+      sort_order: Number(row.sort_order ?? 0),
+      created_at: row.created_at,
+    });
+    imagesByProductId.set(row.product_id, list);
+  }
+
+  return imagesByProductId;
 }
 
 export async function getProductBySlug(slug: string, publishedOnly = true) {
@@ -422,8 +470,25 @@ export async function verifyAdminCredentials(email: string, password: string) {
   return { id: admin.id, email: admin.email };
 }
 
+async function syncProductImages(productId: string, imageUrls: string[], primaryImageUrl: string | null, altText: string) {
+  const additionalImages = normalizeProductImageUrls(imageUrls).filter((url) => url !== primaryImageUrl);
+
+  await executeStatement("DELETE FROM product_images WHERE product_id = ?", [productId]);
+
+  for (const [index, imageUrl] of additionalImages.entries()) {
+    await executeStatement(
+      `INSERT INTO product_images (id, product_id, image_url, alt_text, sort_order)
+       VALUES (?, ?, ?, ?, ?)`,
+      [crypto.randomUUID(), productId, imageUrl, altText, index]
+    );
+  }
+}
+
 export async function createProduct(input: ProductInput) {
   const id = crypto.randomUUID();
+  const imageUrls = normalizeProductImageUrls([...(input.image_urls ?? []), input.image_url]);
+  const primaryImageUrl = input.image_url ?? imageUrls[0] ?? null;
+
   await executeStatement(
     `INSERT INTO products (
       id, category_id, name, slug, summary, description, specifications, image_url,
@@ -437,17 +502,21 @@ export async function createProduct(input: ProductInput) {
       input.summary,
       input.description,
       input.specifications ? JSON.stringify(input.specifications) : null,
-      input.image_url,
+      primaryImageUrl,
       input.is_featured,
       input.is_published,
       input.sort_order,
     ]
   );
 
+  await syncProductImages(id, imageUrls, primaryImageUrl, input.name);
   return getProductById(id);
 }
 
 export async function updateProduct(id: string, input: ProductInput) {
+  const imageUrls = normalizeProductImageUrls([...(input.image_urls ?? []), input.image_url]);
+  const primaryImageUrl = input.image_url ?? imageUrls[0] ?? null;
+
   await executeStatement(
     `UPDATE products SET
       category_id = ?,
@@ -468,7 +537,7 @@ export async function updateProduct(id: string, input: ProductInput) {
       input.summary,
       input.description,
       input.specifications ? JSON.stringify(input.specifications) : null,
-      input.image_url,
+      primaryImageUrl,
       input.is_featured,
       input.is_published,
       input.sort_order,
@@ -476,6 +545,7 @@ export async function updateProduct(id: string, input: ProductInput) {
     ]
   );
 
+  await syncProductImages(id, imageUrls, primaryImageUrl, input.name);
   return getProductById(id);
 }
 

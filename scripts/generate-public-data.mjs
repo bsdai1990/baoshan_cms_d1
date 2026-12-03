@@ -21,6 +21,16 @@ function query(sql) {
   return payload[0]?.results ?? [];
 }
 
+function optionalQuery(sql) {
+  try {
+    return query(sql);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("no such table")) return [];
+    throw error;
+  }
+}
+
 const data = {
   generatedAt: new Date().toISOString(),
   settings: query('SELECT id, "key", value, label, updated_at FROM site_settings ORDER BY "key" ASC'),
@@ -50,6 +60,7 @@ const data = {
     FROM products p
     LEFT JOIN product_categories c ON c.id = p.category_id
     ORDER BY p.sort_order ASC, p.created_at DESC`),
+  productImages: optionalQuery("SELECT id, product_id, image_url, alt_text, sort_order, created_at FROM product_images ORDER BY product_id ASC, sort_order ASC, created_at ASC"),
   articles: query("SELECT id, title, slug, summary, content, cover_image_url, is_featured, is_published, published_at, created_at, updated_at FROM articles ORDER BY COALESCE(published_at, created_at) DESC, created_at DESC"),
 };
 

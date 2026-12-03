@@ -1,7 +1,7 @@
 ﻿import data from "@/data/public-data.json";
-import type { Article, Banner, NavItem, Product, ProductCategory, SiteSetting } from "@/types";
+import type { Article, Banner, NavItem, Product, ProductCategory, ProductImage, SiteSetting } from "@/types";
 
-type ProductSnapshotRow = Omit<Product, "category" | "specifications" | "is_featured" | "is_published"> & {
+type ProductSnapshotRow = Omit<Product, "category" | "specifications" | "is_featured" | "is_published" | "images" | "image_urls"> & {
   specifications: unknown;
   is_featured: number | boolean;
   is_published: number | boolean;
@@ -12,6 +12,8 @@ type ProductSnapshotRow = Omit<Product, "category" | "specifications" | "is_feat
   category_ref_sort_order: number | null;
   category_ref_created_at: string | null;
 };
+
+type ProductImageSnapshotRow = ProductImage;
 
 type ArticleSnapshotRow = Omit<Article, "is_featured" | "is_published"> & {
   is_featured: number | boolean;
@@ -33,6 +35,7 @@ type PublicDataSnapshot = {
   banners: BannerSnapshotRow[];
   productCategories: ProductCategory[];
   products: ProductSnapshotRow[];
+  productImages?: ProductImageSnapshotRow[];
   articles: ArticleSnapshotRow[];
 };
 
@@ -59,6 +62,28 @@ function asStringRecord(value: unknown): Record<string, string> | null {
   }
 }
 
+function normalizeProductImageUrls(urls: Array<string | null | undefined>) {
+  const seen = new Set<string>();
+  return urls
+    .map((url) => url?.trim())
+    .filter((url): url is string => Boolean(url))
+    .filter((url) => {
+      if (seen.has(url)) return false;
+      seen.add(url);
+      return true;
+    });
+}
+
+function getProductImages(productId: string) {
+  return (snapshot.productImages ?? [])
+    .filter((image) => image.product_id === productId)
+    .map((image) => ({
+      ...image,
+      sort_order: Number(image.sort_order ?? 0),
+    }))
+    .sort((a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at));
+}
+
 function mapProduct(row: ProductSnapshotRow): Product {
   const category = row.category_ref_id
     ? {
@@ -71,6 +96,8 @@ function mapProduct(row: ProductSnapshotRow): Product {
       }
     : null;
 
+  const images = getProductImages(row.id);
+
   return {
     id: row.id,
     category_id: row.category_id,
@@ -80,6 +107,8 @@ function mapProduct(row: ProductSnapshotRow): Product {
     description: row.description,
     specifications: asStringRecord(row.specifications),
     image_url: row.image_url,
+    images,
+    image_urls: normalizeProductImageUrls([row.image_url, ...images.map((image) => image.image_url)]),
     is_featured: asBoolean(row.is_featured),
     is_published: asBoolean(row.is_published),
     sort_order: Number(row.sort_order ?? 0),

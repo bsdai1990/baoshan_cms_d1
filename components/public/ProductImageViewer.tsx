@@ -1,18 +1,39 @@
-﻿"use client";
+"use client";
 
 import { Maximize2, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+
+import { getProductThumbnailUrl } from "@/lib/product-image";
+
+function uniqueImages(images: Array<string | null | undefined>) {
+  const seen = new Set<string>();
+  return images
+    .map((image) => image?.trim())
+    .filter((image): image is string => Boolean(image))
+    .filter((image) => {
+      if (seen.has(image)) return false;
+      seen.add(image);
+      return true;
+    });
+}
 
 export default function ProductImageViewer({
   src,
+  images,
   alt,
 }: {
-  src: string | null | undefined;
+  src?: string | null;
+  images?: Array<string | null | undefined>;
   alt: string;
 }) {
+  const allImages = useMemo(() => uniqueImages([src, ...(images ?? [])]), [src, images]);
+  const [selectedImage, setSelectedImage] = useState(allImages[0] ?? null);
   const [open, setOpen] = useState(false);
 
-  if (!src) {
+  const activeImage = selectedImage && allImages.includes(selectedImage) ? selectedImage : allImages[0] ?? null;
+  const thumbnails = allImages.filter((image) => image !== activeImage).slice(0, 3);
+
+  if (!activeImage) {
     return (
       <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex aspect-square items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-slate-50 to-blue-50 text-slate-400">
@@ -23,7 +44,7 @@ export default function ProductImageViewer({
   }
 
   return (
-    <>
+    <div className="space-y-4">
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -31,13 +52,35 @@ export default function ProductImageViewer({
         aria-label={`View larger image of ${alt}`}
       >
         <div className="relative aspect-square overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-slate-50 to-blue-50">
-          <img src={src} alt={alt} className="h-full w-full object-cover" />
+          <img src={activeImage} alt={alt} className="h-full w-full object-cover" />
           <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full bg-slate-950/80 px-3 py-2 text-xs font-semibold text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
             <Maximize2 size={14} />
             View large
           </div>
         </div>
       </button>
+
+      {thumbnails.length > 0 && (
+        <div className="grid grid-cols-3 gap-3">
+          {thumbnails.map((image, index) => (
+            <button
+              key={image}
+              type="button"
+              onClick={() => setSelectedImage(image)}
+              className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+              aria-label={`Show product image ${index + 2} of ${alt}`}
+            >
+              <div className="aspect-square overflow-hidden rounded-xl bg-slate-50">
+                <img
+                  src={getProductThumbnailUrl(image) ?? image}
+                  alt={`${alt} additional image ${index + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
 
       {open && (
         <div
@@ -55,13 +98,13 @@ export default function ProductImageViewer({
             <X size={22} />
           </button>
           <img
-            src={src}
+            src={activeImage}
             alt={alt}
             className="max-h-[88vh] max-w-[92vw] rounded-2xl bg-white object-contain shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           />
         </div>
       )}
-    </>
+    </div>
   );
 }
