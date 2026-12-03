@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T02:16:30.097Z",
+  "generatedAt": "2026-12-03T02:28:57.745Z",
   "settings": [
     {
       "id": "30000000-0000-0000-0000-000000000008",
@@ -5543,7 +5543,32 @@
       "category_ref_created_at": "2026-11-25 09:30:33"
     }
   ],
-  "productImages": [],
+  "productImages": [
+    {
+      "id": "pimg_55c78c_1",
+      "product_id": "prod_55c78c0b33c4",
+      "image_url": "/uploads/products/1-1-25g-20ab-extra-1.jpg",
+      "alt_text": "1.25G 20AB additional image 1",
+      "sort_order": 0,
+      "created_at": "2026-12-03 02:28:37"
+    },
+    {
+      "id": "pimg_55c78c_2",
+      "product_id": "prod_55c78c0b33c4",
+      "image_url": "/uploads/products/1-1-25g-20ab-extra-2.jpg",
+      "alt_text": "1.25G 20AB additional image 2",
+      "sort_order": 1,
+      "created_at": "2026-12-03 02:28:37"
+    },
+    {
+      "id": "pimg_55c78c_3",
+      "product_id": "prod_55c78c0b33c4",
+      "image_url": "/uploads/products/1-1-25g-20ab-extra-3.jpg",
+      "alt_text": "1.25G 20AB additional image 3",
+      "sort_order": 2,
+      "created_at": "2026-12-03 02:28:37"
+    }
+  ],
   "articles": [
     {
       "id": "60000000-0000-0000-0000-000000000001",
