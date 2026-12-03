@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowRight, Layers3, Search } from "lucide-react";
 import Link from "next/link";
@@ -55,14 +55,14 @@ export default function ProductListDemoClient({
   return (
     <div className="bg-slate-50 text-slate-950">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-        <div className="grid lg:grid-cols-[280px_1fr] gap-8">
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="grid lg:h-[calc(100vh-8rem)] lg:grid-cols-[280px_1fr] gap-8 lg:overflow-hidden">
+          <aside className="hidden lg:block lg:h-full lg:overflow-hidden">
+            <div className="sticky top-24 flex max-h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
                 <Layers3 size={18} className="text-blue-700" />
                 Categories
               </div>
-              <nav className="mt-5 space-y-1">
+              <nav className="mt-5 min-h-0 flex-1 space-y-1 overflow-y-auto pr-1 overscroll-contain">
                 <Link
                   href={basePath}
                   className={`flex items-center justify-between rounded-2xl px-3 py-2.5 text-sm transition-colors ${
@@ -90,7 +90,7 @@ export default function ProductListDemoClient({
             </div>
           </aside>
 
-          <div>
+          <div className="lg:h-full lg:overflow-y-auto lg:pr-2 lg:overscroll-contain">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                 <div>
