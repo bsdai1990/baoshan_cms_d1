@@ -14,7 +14,8 @@
     "d1:migrate:remote": "wrangler d1 migrations apply baoshan_cms --remote",
     "generate:public-data": "node scripts/generate-public-data.mjs",
     "generate:product-thumbnails": "node scripts/generate-product-thumbnails.mjs",
-    "import:bton-products": "node scripts/import-bton-products.mjs"
+    "import:bton-products": "node scripts/import-bton-products.mjs",
+    "import:bton-local-images": "node scripts/import-bton-local-gallery-images.mjs"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:03:53.709Z",
+  "generatedAt": "2026-12-03T07:52:00.081Z",
   "settings": [
     {
       "id": "30000000-0000-0000-0000-000000000008",
@@ -435,12 +435,12 @@
       "summary": "The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.",
       "description": "Order Model\nPart Number\nDescription\nDocument\nBT-SFP+-LR\n10G SFP+ LR 1310nm 10km LC Optical Transceiver\nCLICK\nBT-SFP+-LR\n10G SFP+ LR 1310nm 20km LC Optical Transceiver\nCLICK\n\nSpecifications\n10Gbps 1310nm 20km LC SFP+ Transceiver\nFeatures\n* Optical interface compliant to IEEE 802.3ae 10GBASE-LR\n* Electrical interface compliant to SFF-8431\n* Hot Pluggable\n* 1310nm DFB transmitter, PIN photo-detector\n* Operating case temperature: 0 to 70 &deg;C, extending temp.: -40~85℃\n* Low power consumption\n* Applicable for 10km/20km SMF connection\n* All-metal housing for superior EMI performance\n* Advanced firmware allow customer system encryption information to be stored in transceiver\n* Cost effective SFP+ solution, enables higher port densities and greater bandwidth\nApplications\n* 10GBASE-LR at 10.3125Gbps\n* 10GBASE-LW at 9.953Gbps\n* Other optical links",
       "specifications": "{\"Product Type\":\"10G SFP+ Transceiver\",\"Part Number\":\"BT-SFP+-LR\",\"Summary\":\"The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.\"}",
-      "image_url": "/uploads/products/bton-prod-293-0.jpg",
+      "image_url": "/uploads/products/sfp-plus-lr-293-local-1.webp",
       "is_featured": 0,
       "is_published": 1,
       "sort_order": 7,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-03 07:51:51",
       "category_ref_id": "bton-cat-10g-sfp-plus-transceiver",
       "category_ref_name": "10G SFP+ Transceiver",
       "category_ref_slug": "10g-sfp-plus-transceiver",
@@ -708,12 +708,12 @@
       "summary": "The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.",
       "description": "Order Model\nPart Number\nDescription\nBT-SFP+-SR\n10G SFP+ SR 850nm 300m LC Optical Transceiver\nCLICK\n\nSpecifications\n10Gbps 850nm 300m LC SFP+ Transceiver\nFeatures\n*Optical interface compliant to IEEE 802.3ae 10GBASE-SR\n*Electrical interface compliant to SFF-8431\n*Hot Pluggable\n*850nm VCSEL transmitter, PIN photo-detector\n*Maximum link length of 300m on 2000MHz/km MMF\n*Operating case temperature: 0 to 70℃\n*Low power consumption\n*All-metal housing for superior EMI performance\n*Advanced firmware allow customer system encryption information to be stored in transceiver\n*Cost effective SFP+ solution, enables higher port densities and greater bandwidth\nApplications\n* 10GBASE-SR at 10.3125Gbps\n* 10GBASE-SW at 9.953Gbps\n* Other optical links",
       "specifications": "{\"Product Type\":\"10G SFP+ Transceiver\",\"Part Number\":\"BT-SFP+-SR\",\"Summary\":\"The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.\"}",
-      "image_url": "/uploads/products/bton-prod-294-0.jpg",
+      "image_url": "/uploads/products/sfp-plus-sr-294-local-1.webp",
       "is_featured": 0,
       "is_published": 1,
       "sort_order": 20,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-03 07:51:51",
       "category_ref_id": "bton-cat-10g-sfp-plus-transceiver",
       "category_ref_name": "10G SFP+ Transceiver",
       "category_ref_slug": "10g-sfp-plus-transceiver",
@@ -750,12 +750,12 @@
       "summary": "The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.",
       "description": "Order Model\nPart Number\nDescription\nBT-SFP+-ZR\n10G SFP+ ZR 1550nm 80km LC Optical Transceiver\n\nSpecifications\n10G 1550nm 80km SFP+ Transceiver\nFeatures\n1. Compliant with SFF-8431 and IEE802.3ae\n2. Data rate selectable &le;4.25Gbps or 9.95Gbps to 11.3Gbps bit rates\n3. Cooled EML transmitter and APD receiver\n4. link length up to 80km\n5. Low Power Dissipation 1.4W Typical (Maximum:2W)\n6. -5&ordm;C to 70&ordm;C Operating Case Temperature\n7. Single 3.3V power supply\n8. Diagnostic Performance Monitoring of module temperature, supply Voltages, laser bias current, transmit optical power, receive optical power\n9. RoHS compliant and lead free\nApplications\n1. 10G Ethernet\n2. 10G Fiber Channel (with/without FEC)",
       "specifications": "{\"Product Type\":\"10G SFP+ Transceiver\",\"Part Number\":\"BT-SFP+-ZR\",\"Summary\":\"The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.\"}",
-      "image_url": "/uploads/products/bton-prod-289-0.jpg",
+      "image_url": "/uploads/products/sfp-plus-zr-289-local-1.webp",
       "is_featured": 0,
       "is_published": 1,
       "sort_order": 22,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-03 07:51:51",
       "category_ref_id": "bton-cat-10g-sfp-plus-transceiver",
       "category_ref_name": "10G SFP+ Transceiver",
       "category_ref_slug": "10g-sfp-plus-transceiver",
@@ -2136,12 +2136,12 @@
       "summary": "Part Number Desc ription BT-SFP+-ER 10G SFP+ ER 1550nm 40km LC Optical Transceiver",
       "description": "Order Model\nPart Number\nDescription\nBT-SFP+-ER\n10G SFP+ ER 1550nm 40km LC Optical Transceiver\nCLICK\n\nSpecifications\n10Gbps SFP+ ER 1550mm 40km LC SFP+ Transceiver\nFeatures\n* Compliant with SFF-8413 and IEE802.3ae\n* Data rate selectable &le;4.25Gbps or 9.95Gbps to 10.3Gbps bit rates\n* Cooled EML transmitter and PIN receiver\n* link length up to 40km\n* Low Power Dissipation 1.5W Maximum\n* -5&ordm;C to 70&ordm;C Operating Case Temperature\n* Single 3.3V power supply\n* Diagnostic Performance Monitoring of module temperature, supply Voltages, laser bias current, transmit optical power, receive optical power\n* RoHS compliant and lead free\nApplications\n* 10GBASE-ER/EW (with/without FEC)\n* 10G Fiber Channel (with/without FEC)",
       "specifications": "{\"Product Type\":\"10G SFP+ Transceiver\",\"Part Number\":\"BT-SFP+-ER\",\"Summary\":\"Part Number Desc ription BT-SFP+-ER 10G SFP+ ER 1550nm 40km LC Optical Transceiver\"}",
-      "image_url": "/uploads/products/bton-prod-290-0.jpg",
+      "image_url": "/uploads/products/sfp-plus-er-290-local-1.webp",
       "is_featured": 0,
       "is_published": 1,
       "sort_order": 88,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-03 07:51:51",
       "category_ref_id": "bton-cat-10g-sfp-plus-transceiver",
       "category_ref_name": "10G SFP+ Transceiver",
       "category_ref_slug": "10g-sfp-plus-transceiver",
@@ -2883,20 +2883,68 @@
       "created_at": "2026-12-03 07:03:45"
     },
     {
-      "id": "bton-prod-289-img-0",
+      "id": "bton-prod-289-local-1",
       "product_id": "bton-prod-289",
-      "image_url": "/uploads/products/bton-prod-289-0.jpg",
-      "alt_text": "SFP+ ZR",
+      "image_url": "/uploads/products/sfp-plus-zr-289-local-1.webp",
+      "alt_text": "SFP+ ZR image 1",
       "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
+      "created_at": "2026-12-03 07:51:51"
     },
     {
-      "id": "bton-prod-290-img-0",
+      "id": "bton-prod-289-local-2",
+      "product_id": "bton-prod-289",
+      "image_url": "/uploads/products/sfp-plus-zr-289-local-2.webp",
+      "alt_text": "SFP+ ZR image 2",
+      "sort_order": 1,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-289-local-3",
+      "product_id": "bton-prod-289",
+      "image_url": "/uploads/products/sfp-plus-zr-289-local-3.webp",
+      "alt_text": "SFP+ ZR image 3",
+      "sort_order": 2,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-289-local-4",
+      "product_id": "bton-prod-289",
+      "image_url": "/uploads/products/sfp-plus-zr-289-local-4.webp",
+      "alt_text": "SFP+ ZR image 4",
+      "sort_order": 3,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-290-local-1",
       "product_id": "bton-prod-290",
-      "image_url": "/uploads/products/bton-prod-290-0.jpg",
-      "alt_text": "SFP+ ER",
+      "image_url": "/uploads/products/sfp-plus-er-290-local-1.webp",
+      "alt_text": "SFP+ ER image 1",
       "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-290-local-2",
+      "product_id": "bton-prod-290",
+      "image_url": "/uploads/products/sfp-plus-er-290-local-2.webp",
+      "alt_text": "SFP+ ER image 2",
+      "sort_order": 1,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-290-local-3",
+      "product_id": "bton-prod-290",
+      "image_url": "/uploads/products/sfp-plus-er-290-local-3.webp",
+      "alt_text": "SFP+ ER image 3",
+      "sort_order": 2,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-290-local-4",
+      "product_id": "bton-prod-290",
+      "image_url": "/uploads/products/sfp-plus-er-290-local-4.webp",
+      "alt_text": "SFP+ ER image 4",
+      "sort_order": 3,
+      "created_at": "2026-12-03 07:51:51"
     },
     {
       "id": "bton-prod-291-img-0",
@@ -2907,20 +2955,68 @@
       "created_at": "2026-12-03 07:03:45"
     },
     {
-      "id": "bton-prod-293-img-0",
+      "id": "bton-prod-293-local-1",
       "product_id": "bton-prod-293",
-      "image_url": "/uploads/products/bton-prod-293-0.jpg",
-      "alt_text": "SFP+ LR",
+      "image_url": "/uploads/products/sfp-plus-lr-293-local-1.webp",
+      "alt_text": "SFP+ LR image 1",
       "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
+      "created_at": "2026-12-03 07:51:51"
     },
     {
-      "id": "bton-prod-294-img-0",
+      "id": "bton-prod-293-local-2",
+      "product_id": "bton-prod-293",
+      "image_url": "/uploads/products/sfp-plus-lr-293-local-2.webp",
+      "alt_text": "SFP+ LR image 2",
+      "sort_order": 1,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-293-local-3",
+      "product_id": "bton-prod-293",
+      "image_url": "/uploads/products/sfp-plus-lr-293-local-3.webp",
+      "alt_text": "SFP+ LR image 3",
+      "sort_order": 2,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-293-local-4",
+      "product_id": "bton-prod-293",
+      "image_url": "/uploads/products/sfp-plus-lr-293-local-4.webp",
+      "alt_text": "SFP+ LR image 4",
+      "sort_order": 3,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-294-local-1",
       "product_id": "bton-prod-294",
-      "image_url": "/uploads/products/bton-prod-294-0.jpg",
-      "alt_text": "SFP+ SR",
+      "image_url": "/uploads/products/sfp-plus-sr-294-local-1.webp",
+      "alt_text": "SFP+ SR image 1",
       "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-294-local-2",
+      "product_id": "bton-prod-294",
+      "image_url": "/uploads/products/sfp-plus-sr-294-local-2.webp",
+      "alt_text": "SFP+ SR image 2",
+      "sort_order": 1,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-294-local-3",
+      "product_id": "bton-prod-294",
+      "image_url": "/uploads/products/sfp-plus-sr-294-local-3.webp",
+      "alt_text": "SFP+ SR image 3",
+      "sort_order": 2,
+      "created_at": "2026-12-03 07:51:51"
+    },
+    {
+      "id": "bton-prod-294-local-4",
+      "product_id": "bton-prod-294",
+      "image_url": "/uploads/products/sfp-plus-sr-294-local-4.webp",
+      "alt_text": "SFP+ SR image 4",
+      "sort_order": 3,
+      "created_at": "2026-12-03 07:51:51"
     },
     {
       "id": "bton-prod-295-img-0",
