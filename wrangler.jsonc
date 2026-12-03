@@ -10,12 +10,8 @@
   },
   "routes": [
     {
-      "pattern": "osrotech.com",
+      "pattern": "www.ysourcetech.com",
       "custom_domain": true
-    },
-    {
-      "pattern": "www.osrotech.com/*",
-      "zone_name": "osrotech.com"
     }
   ],
   "d1_databases": [
