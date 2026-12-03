@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Baoshan Optical",
-    default: "Baoshan Optical - Professional Optical Communication Products and Solutions",
+    template: `%s | ${SITE_NAME}`,
+    default: `${SITE_NAME} - Professional Optical Communication Products and Solutions`,
   },
   description:
     "Baoshan Optical specializes in optical fibers, cables, optical modules and system integration, providing high-quality products and solutions for communication operators, data centers and enterprise networks.",

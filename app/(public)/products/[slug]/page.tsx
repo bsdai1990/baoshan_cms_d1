@@ -8,6 +8,7 @@ import {
   getPublicProducts,
 } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
+import { absoluteUrl, SITE_NAME, truncateDescription } from "@/lib/seo";
 import ProductImageViewer from "@/components/public/ProductImageViewer";
 
 export const dynamicParams = false;
@@ -27,9 +28,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!product) return { title: "Product Not Found" };
 
+  const specs = (product.specifications as Record<string, string> | null) ?? {};
+  const productType = product.category?.name ?? specs["Product Type"] ?? "Optical Product";
+  const title = product.name.toLowerCase().includes(productType.toLowerCase())
+    ? product.name
+    : `${product.name} ${productType}`;
+  const description = truncateDescription(
+    product.summary ||
+      product.description ||
+      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${SITE_NAME}.`
+  );
+  const canonicalPath = `/products/${product.slug}`;
+  const imageUrl = product.image_url ? absoluteUrl(product.image_url) : undefined;
+
   return {
-    title: product.name,
-    description: product.summary ?? undefined,
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${title} | ${SITE_NAME}`,
+      description,
+      url: canonicalPath,
+      type: "website",
+      images: imageUrl ? [{ url: imageUrl, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: imageUrl ? "summary_large_image" : "summary",
+      title,
+      description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
   };
 }
 
@@ -63,9 +93,45 @@ export default async function ProductDetailPage({ params }: Props) {
   const specs = (product.specifications as Record<string, string> | null) ?? {};
   const primarySpecs = getPrimarySpecs(specs);
   const specEntries = Object.entries(specs);
+  const productType = product.category?.name ?? specs["Product Type"] ?? "Optical Product";
+  const seoDescription = truncateDescription(
+    product.summary ||
+      product.description ||
+      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${SITE_NAME}.`,
+    220
+  );
+  const productUrl = absoluteUrl(`/products/${product.slug}`);
+  const productImages = (product.image_urls ?? []).map((imageUrl) => absoluteUrl(imageUrl));
+  const partNumber = specs["Part Number"] ?? specs["Model"] ?? undefined;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: seoDescription,
+    url: productUrl,
+    image: productImages.length > 0 ? productImages : undefined,
+    sku: partNumber ?? product.id,
+    mpn: partNumber,
+    category: productType,
+    brand: {
+      "@type": "Brand",
+      name: SITE_NAME,
+    },
+    additionalProperty: specEntries.map(([name, value]) => ({
+      "@type": "PropertyValue",
+      name,
+      value,
+    })),
+  };
 
   return (
     <div className="bg-slate-50 text-slate-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <nav className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
