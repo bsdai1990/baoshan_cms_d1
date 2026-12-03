@@ -8,6 +8,7 @@ import {
   getPublicProducts,
 } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
+import ProductImageViewer from "@/components/public/ProductImageViewer";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -87,40 +88,8 @@ export default async function ProductDetailDemoPage({ params }: Props) {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
         <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-12">
-          <section className="space-y-5">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="aspect-square overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-slate-50 to-blue-50">
-                {product.image_url ? (
-                  <img
-                    src={product.image_url}
-                    alt={product.name}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center text-slate-400">No Image</div>
-                )}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              {[product, ...relatedProducts.slice(0, 2)].map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/products-detail-demo/${item.slug}`}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 transition-all hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div className="aspect-square overflow-hidden rounded-xl bg-slate-50">
-                    {item.image_url ? (
-                      <img
-                        src={getProductThumbnailUrl(item.image_url) ?? item.image_url}
-                        alt={item.name}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : null}
-                  </div>
-                </Link>
-              ))}
-            </div>
+          <section>
+            <ProductImageViewer src={product.image_url} alt={product.name} />
           </section>
 
           <section>
