@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:52:00.081Z",
+  "generatedAt": "2026-12-03T09:32:25.045Z",
   "settings": [
     {
       "id": "30000000-0000-0000-0000-000000000008",
@@ -3706,6 +3706,123 @@
       "published_at": "2026-11-11 08:06:56",
       "created_at": "2026-11-25 08:06:56",
       "updated_at": "2026-11-25 08:06:56"
+    },
+    {
+      "id": "bton-news-367",
+      "title": "2026 China International Optoelectronics Expo (CIOE)",
+      "slug": "2026-china-international-optoelectronics-expo-cioe-367",
+      "summary": "2026 China International Optoelectronics Expo (CIOE) Company Name: Shenzhen Baitong Optical Communication Technology Co., Ltd Exhibition time: September 9th to September 11th, 2023 Booth Number: 13C99 Exhibition Address:",
+      "content": "** 2026 China International Optoelectronics Expo (CIOE)**\n\n**Company Name:**Shenzhen Baitong Optical Communication Technology Co., Ltd\n\n**Exhibition time:** September 9th to September 11th, 2023\n\n**Booth Number:**13C99\n\n**Exhibition Address:** Shenzhen International Convention and Exhibition Center (Bao'an New Building)",
+      "cover_image_url": "/uploads/news/bton-news-367.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-366",
+      "title": "SVIAZ 2026",
+      "slug": "sviaz-2026-366",
+      "summary": "38th Russia International Communication and Consumer Electronics Exhibition (SVIAZ 2026) Booth Number: 2C096 Date: April 7-10, 2026 (4-day extension) Location: Moscow International Exhibition Center Exhibition Area Distr",
+      "content": "**38th Russia International Communication and Consumer Electronics Exhibition (SVIAZ 2026)**\n\n**Booth Number:** 2C096\n\n**Date:** April 7-10, 2026 (4-day extension)\n\n**Location:**Moscow International Exhibition Center\n\n** Exhibition Area Distribution:**\n\nCables, communication equipment, IP phones, microwave communication, etc\n\nOptical communication, satellite technology, wireless communication, data center supporting equipment\n\nConsumer electronics, drones, wearable devices, etc",
+      "cover_image_url": "/uploads/news/bton-news-366.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-365",
+      "title": "Communic Asia 2025",
+      "slug": "communic-asia-2025-365",
+      "summary": "Communic Asia 2025 Date: May 27-29, 2025 Booth Number: 3C3-10 Venue: Singapore Expo Centre Main topics of the exhibition: Integration of AI and telecommunications industry, 5G and its evolution towards 6G, connectivity a",
+      "content": "** Communic Asia 2025**\n\n**Date:** May 27-29, 2025\n\n**Booth Number:**3C3-10\n\n**Venue:** Singapore Expo Centre\n\n** Main topics of the exhibition:**\n\nIntegration of AI and telecommunications industry, 5G and its evolution towards 6G,\n\nconnectivity and infrastructure, efficiency and sustainable development,\n\nnetwork security, cloud computing, Internet of Things, smart cities, etc",
+      "cover_image_url": "/uploads/news/bton-news-365.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-364",
+      "title": "Vietnam LCT Comm 2025",
+      "slug": "vietnam-lct-comm-2025-364",
+      "summary": "Vietnam LCT Comm 2025 Date: June 12-14, 2025 Booth: HALLA-18 Exhibition Scope: Industrial electronics, 3C digital, smartphones, intelligent monitoring, etc Switches, mobile communication terminals, satellite access, wire",
+      "content": "** Vietnam LCT Comm 2025**\n\n**Date:** June 12-14, 2025\n\n**Booth:** HALLA-18\n\n** Exhibition Scope:**\n\nIndustrial electronics, 3C digital, smartphones, intelligent monitoring, etc\n\nSwitches, mobile communication terminals, satellite access, wireless communication, etc.\n\nComputers, servers, Internet of Things, network security, Al solutions, etc.",
+      "cover_image_url": "/uploads/news/bton-news-364.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-359",
+      "title": "Asia Photoelectric Exposition 2024",
+      "slug": "asia-photoelectric-exposition-2024-359",
+      "summary": "Asia Photoelectric Exposition 2024",
+      "content": "Asia Photoelectric Exposition 2024",
+      "cover_image_url": "/uploads/news/bton-news-359.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-358",
+      "title": "The 36th Russian International Communications Exhibitio",
+      "slug": "the-36th-russian-international-communications-exhibitio-358",
+      "summary": "15 years Professional Manufac turerof SFP Transceiver Industrial POE Switch Fiber Media Converter AHD/CVI/TVI fiberVideoConverter AOC/DAC cable",
+      "content": "** SVIAZ 2024**\n\n15 years Professional Manufac turerof\n\n>SFP Transceiver\n\n>Industrial POE Switch\n\n>Fiber Media Converter\n\n>AHD/CVI/TVI fiberVideoConverter\n\n>AOC/DAC cable",
+      "cover_image_url": "/uploads/news/bton-news-358.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2026-09-18 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-236",
+      "title": "Focus on Fiber Commnunication",
+      "slug": "focus-on-fiber-commnunication-236",
+      "summary": "...",
+      "content": "...",
+      "cover_image_url": "/uploads/news/bton-news-236.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2020-09-16 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-154",
+      "title": "Plant Expansion and Relocation",
+      "slug": "plant-expansion-and-relocation-154",
+      "summary": "New Address: 2/F,Building L,Maoyuan Industrial Park,Huanguan South Rd.,Guanhu Sub-dist.,Longhua Dist.,518110,Shenzhen,China",
+      "content": "New Address: 2/F,Building L,Maoyuan Industrial Park,Huanguan South Rd.,Guanhu Sub-dist.,Longhua Dist.,518110,Shenzhen,China",
+      "cover_image_url": "/uploads/news/bton-news-154.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2020-09-07 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
+    },
+    {
+      "id": "bton-news-235",
+      "title": "New Production Line for SFP Transceiver",
+      "slug": "new-production-line-for-sfp-transceiver-235",
+      "summary": "...",
+      "content": "...",
+      "cover_image_url": "/uploads/news/bton-news-235.webp",
+      "is_featured": 0,
+      "is_published": 1,
+      "published_at": "2020-09-07 00:00:00",
+      "created_at": "2026-12-03 09:32:16",
+      "updated_at": "2026-12-03 09:32:16"
     }
   ]
 }
