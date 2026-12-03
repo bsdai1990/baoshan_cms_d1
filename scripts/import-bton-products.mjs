@@ -195,7 +195,6 @@ function extractProductDetail(html, sourceUrl, categoriesByPath, fallbackSortOrd
 
   const specs = {
     "Product Type": category?.name ?? "BTON Product",
-    "Source URL": sourceUrl,
   };
   const partNumber = orderText.match(/\b(BT-[A-Z0-9+_.\-/]+)\b/i)?.[1];
   if (partNumber) specs["Part Number"] = partNumber;
@@ -258,12 +257,11 @@ function buildImportSql(categories, products) {
 
   for (const category of categories) {
     lines.push(
-      `INSERT INTO bton_product_categories (id, name, slug, description, source_url, sort_order) VALUES (${[
+      `INSERT INTO bton_product_categories (id, name, slug, description, sort_order) VALUES (${[
         category.id,
         category.name,
         category.slug,
         category.description,
-        category.source_url,
         category.sort_order,
       ].map(sqlString).join(", ")});`
     );
@@ -271,7 +269,7 @@ function buildImportSql(categories, products) {
 
   for (const product of products) {
     lines.push(
-      `INSERT INTO bton_products (id, category_id, name, slug, summary, description, specifications, image_url, source_url, order_model_html, specifications_html, is_featured, is_published, sort_order) VALUES (${[
+      `INSERT INTO bton_products (id, category_id, name, slug, summary, description, specifications, image_url, order_model_html, specifications_html, is_featured, is_published, sort_order) VALUES (${[
         product.id,
         product.category_id,
         product.name,
@@ -280,7 +278,6 @@ function buildImportSql(categories, products) {
         product.description,
         product.specifications,
         product.image_url,
-        product.source_url,
         product.order_model_html,
         product.specifications_html,
         product.is_featured,
