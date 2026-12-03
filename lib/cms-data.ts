@@ -473,6 +473,68 @@ export async function verifyAdminCredentials(email: string, password: string) {
   return { id: admin.id, email: admin.email };
 }
 
+export async function getAdminAccount(email: string) {
+  const rows = await queryRows<(AdminRow & { display_name: string })[]>(
+    "SELECT id, email, password_salt, password_hash, display_name FROM admin_users WHERE email = ? LIMIT 1",
+    [email]
+  );
+  const admin = rows[0];
+  if (!admin) return null;
+
+  return {
+    id: admin.id,
+    email: admin.email,
+    display_name: admin.display_name,
+  };
+}
+
+export async function updateAdminAccount(input: {
+  currentEmail: string;
+  email: string;
+  currentPassword: string;
+  newPassword?: string | null;
+}) {
+  const rows = await queryRows<(AdminRow & { display_name: string })[]>(
+    "SELECT id, email, password_salt, password_hash, display_name FROM admin_users WHERE email = ? LIMIT 1",
+    [input.currentEmail]
+  );
+  const admin = rows[0];
+  if (!admin) {
+    throw new Error("管理员账号不存在");
+  }
+
+  const currentHash = await sha256Hex(`${admin.password_salt}${input.currentPassword}`);
+  if (currentHash !== admin.password_hash) {
+    throw new Error("当前密码不正确");
+  }
+
+  const nextEmail = input.email.trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(nextEmail)) {
+    throw new Error("请输入有效的邮箱地址");
+  }
+
+  const nextPassword = input.newPassword?.trim();
+  if (nextPassword && nextPassword.length < 8) {
+    throw new Error("新密码至少需要 8 位");
+  }
+
+  const nextSalt = nextPassword ? crypto.randomUUID() : admin.password_salt;
+  const nextHash = nextPassword ? await sha256Hex(`${nextSalt}${nextPassword}`) : admin.password_hash;
+
+  await executeStatement(
+    `UPDATE admin_users
+     SET email = ?, password_salt = ?, password_hash = ?
+     WHERE id = ?`,
+    [nextEmail, nextSalt, nextHash, admin.id]
+  );
+
+  return {
+    id: admin.id,
+    email: nextEmail,
+    display_name: admin.display_name,
+  };
+}
+
 async function syncProductImages(productId: string, imageUrls: string[], primaryImageUrl: string | null, altText: string) {
   const additionalImages = normalizeProductImageUrls(imageUrls).filter((url) => url !== primaryImageUrl);
 

@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
-import { useState } from "react";
 import { CheckCircle, Save } from "lucide-react";
+import { useState } from "react";
 
 import { requestAdmin } from "@/lib/admin-api";
 import type { SiteSetting } from "@/types";
@@ -50,7 +50,7 @@ export default function SettingsForm({ settings }: { settings: SiteSetting[] }) 
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (saveError) {
-      setError(saveError instanceof Error ? saveError.message : "保存失败，请稍后重试。");
+      setError(saveError instanceof Error ? saveError.message : "保存失败，请稍后重试");
     }
 
     setLoading(false);
@@ -80,24 +80,38 @@ export default function SettingsForm({ settings }: { settings: SiteSetting[] }) 
     <form onSubmit={handleSave} className="space-y-5">
       {orderedSettings.map((setting) => (
         <div key={setting.key}>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             {labelMap[setting.key] ?? setting.key}
           </label>
           {isTextarea(setting.key) ? (
-            <textarea value={values[setting.key] ?? ""} onChange={(event) => handleChange(setting.key, event.target.value)} rows={3} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y" />
+            <textarea
+              value={values[setting.key] ?? ""}
+              onChange={(event) => handleChange(setting.key, event.target.value)}
+              rows={3}
+              className="w-full resize-y rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           ) : (
-            <input type="text" value={values[setting.key] ?? ""} onChange={(event) => handleChange(setting.key, event.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input
+              type="text"
+              value={values[setting.key] ?? ""}
+              onChange={(event) => handleChange(setting.key, event.target.value)}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
           )}
         </div>
       ))}
 
-      {error && <div className="bg-red-50 border border-red-200 rounded-lg px-4 py-3 text-sm text-red-700">{error}</div>}
+      {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
-      <button type="submit" disabled={loading} className="flex items-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-semibold px-6 py-2 rounded-lg transition-colors">
+      <button
+        type="submit"
+        disabled={loading}
+        className="flex items-center gap-2 rounded-lg bg-blue-700 px-6 py-2 font-semibold text-white transition-colors hover:bg-blue-800 disabled:bg-blue-400"
+      >
         {saved ? (
           <>
             <CheckCircle size={16} className="text-green-300" />
-            Saved
+            已保存
           </>
         ) : (
           <>
@@ -109,4 +123,3 @@ export default function SettingsForm({ settings }: { settings: SiteSetting[] }) 
     </form>
   );
 }
-
