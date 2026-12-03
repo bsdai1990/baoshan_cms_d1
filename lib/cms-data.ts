@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 
 import { executeStatement, queryRows, type QueryRow, type StatementValue } from "@/lib/d1";
 import type {
@@ -240,6 +240,7 @@ export async function getProducts(options?: {
   limit?: number;
   slug?: string;
   id?: string;
+  includeImages?: boolean;
 }) {
   const clauses: string[] = [];
   const params: StatementValue[] = [];
@@ -305,7 +306,9 @@ export async function getProducts(options?: {
     params
   );
 
-  const imagesByProductId = await getProductImagesByProductId(rows.map((row) => row.id));
+  const imagesByProductId = options?.includeImages === false
+    ? new Map<string, ProductImage[]>()
+    : await getProductImagesByProductId(rows.map((row) => row.id));
   return rows.map((row) => mapProduct(row, imagesByProductId.get(row.id) ?? []));
 }
 
@@ -760,5 +763,6 @@ export async function updateNavItemOrder(updates: Array<{ id: string; sort_order
     )
   );
 }
+
 
 
