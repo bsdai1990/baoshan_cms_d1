@@ -31,7 +31,7 @@ export default function ProductImageViewer({
   const [open, setOpen] = useState(false);
 
   const activeImage = selectedImage && allImages.includes(selectedImage) ? selectedImage : allImages[0] ?? null;
-  const thumbnails = allImages.filter((image) => image !== activeImage).slice(0, 3);
+  const thumbnails = allImages.slice(0, 4);
 
   if (!activeImage) {
     return (
@@ -61,19 +61,21 @@ export default function ProductImageViewer({
       </button>
 
       {thumbnails.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-4 gap-3">
           {thumbnails.map((image, index) => (
             <button
               key={image}
               type="button"
               onClick={() => setSelectedImage(image)}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
-              aria-label={`Show product image ${index + 2} of ${alt}`}
+              className={`overflow-hidden rounded-2xl border bg-white p-2 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md ${
+                image === activeImage ? "border-blue-600 ring-2 ring-blue-100" : "border-slate-200"
+              }`}
+              aria-label={`Show product image ${index + 1} of ${alt}`}
             >
               <div className="aspect-square overflow-hidden rounded-xl bg-slate-50">
                 <img
                   src={getProductThumbnailUrl(image) ?? image}
-                  alt={`${alt} additional image ${index + 1}`}
+                  alt={`${alt} image ${index + 1}`}
                   className="h-full w-full object-cover"
                 />
               </div>
