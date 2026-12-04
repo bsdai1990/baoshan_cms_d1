@@ -73,7 +73,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.38),transparent_32%),radial-gradient(circle_at_80%_20%,rgba(34,211,238,0.28),transparent_26%),linear-gradient(135deg,#020617_0%,#0f172a_48%,#082f49_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-950 to-transparent" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 lg:pt-20 lg:pb-32">
           <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-white/10 px-4 py-2 text-sm text-cyan-100 backdrop-blur">
@@ -167,10 +167,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured Products</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">Top viewed product from each category</h2>
-            <p className="mt-4 text-slate-500">
-              One leading product is selected from every category by view count, with category order used as a stable fallback.
-            </p>
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
@@ -215,7 +211,6 @@ export default function HomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Insights</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight">Latest BTON news updates</h2>
             </div>
             <Link href="/news" className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900">
               More news <ArrowRight size={16} />
