@@ -217,12 +217,27 @@ export default function HomePage() {
           </div>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
             {articles.map((article) => (
-              <Link key={article.id} href={`/news/${article.slug}`} className="rounded-3xl border border-slate-200 p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
-                <div className="text-sm text-slate-400">
-                  {article.published_at ? new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "News"}
+              <Link key={article.id} href={`/news/${article.slug}`} className="group flex gap-4 rounded-3xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:shadow-lg">
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm text-slate-400">
+                    {article.published_at ? new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "News"}
+                  </div>
+                  <h3 className="mt-3 line-clamp-2 text-lg font-semibold group-hover:text-blue-700">{article.title}</h3>
+                  {article.summary && <p className="mt-3 line-clamp-3 text-sm text-slate-500">{article.summary}</p>}
                 </div>
-                <h3 className="mt-4 line-clamp-2 text-lg font-semibold hover:text-blue-700">{article.title}</h3>
-                {article.summary && <p className="mt-3 line-clamp-3 text-sm text-slate-500">{article.summary}</p>}
+                <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl bg-slate-100 sm:h-28 sm:w-28">
+                  {article.cover_image_url ? (
+                    <Image
+                      src={article.cover_image_url}
+                      alt={article.title}
+                      fill
+                      sizes="112px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="h-full w-full bg-gradient-to-br from-blue-50 to-cyan-100" />
+                  )}
+                </div>
               </Link>
             ))}
           </div>

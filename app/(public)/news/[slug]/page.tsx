@@ -116,11 +116,11 @@ export default async function ArticleDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col lg:flex-row gap-8">
           <article className="flex-1 bg-white rounded-lg shadow-sm p-6 lg:p-8">
-            {article.cover_image_url && (
-              <Image src={article.cover_image_url} alt={article.title} width={800} height={400} className="w-full h-64 object-cover rounded-lg mb-6" />
-            )}
-
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{article.title}</h1>
+
+            {article.cover_image_url && (
+              <Image src={article.cover_image_url} alt={article.title} width={800} height={400} className="mb-6 h-auto w-full rounded-lg" />
+            )}
 
             {article.published_at && (
               <div className="flex items-center gap-2 text-sm text-gray-400 mb-6 pb-4 border-b">
