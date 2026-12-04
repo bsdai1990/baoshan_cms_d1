@@ -29,7 +29,6 @@ for (const entry of entries) {
       .resize(600, 600, {
         fit: "contain",
         background: { r: 255, g: 255, b: 255, alpha: 1 },
-        withoutEnlargement: true,
       })
       .flatten({ background: "#ffffff" })
       .webp({ quality: 78, effort: 5 })
