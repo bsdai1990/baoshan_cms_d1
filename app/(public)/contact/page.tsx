@@ -1,12 +1,12 @@
 ﻿import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 import ContactForm from "@/components/public/ContactForm";
 import { getPublicSettingsMap as getSettingsMap } from "@/lib/public-data";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact Baoshan Optical for product quotations and technical support.",
+  description: "Contact Shenzhen BTON Communication Co., Ltd for product quotations and technical support.",
 };
 
 export const revalidate = 3600;
@@ -19,7 +19,7 @@ export default async function ContactPage() {
     {
       icon: Phone,
       label: "Phone",
-      value: settingsMap.company_phone ?? "021-XXXXXXXX",
+      value: settingsMap.company_phone ?? "+86-13590418442",
       href: `tel:${settingsMap.company_phone ?? ""}`,
     },
     {
@@ -31,13 +31,13 @@ export default async function ContactPage() {
     {
       icon: Mail,
       label: "Email",
-      value: settingsMap.company_email ?? "info@example.com",
+      value: settingsMap.company_email ?? "sales4@btonnet.com",
       href: `mailto:${settingsMap.company_email ?? ""}`,
     },
     {
       icon: MapPin,
       label: "Address",
-      value: settingsMap.company_address ?? "Baoshan District, Shanghai",
+      value: settingsMap.company_address ?? "Shenzhen",
       href: null,
     },
     {
@@ -49,61 +49,75 @@ export default async function ContactPage() {
   ];
 
   return (
-    <div className="bg-gray-50 min-h-screen">
-      <div className="bg-blue-800 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold">Contact Us</h1>
-          <p className="text-blue-200 mt-2">Our professional team is ready to help you.</p>
+    <div className="bg-slate-50 text-slate-950">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">Contact</p>
+          <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight lg:text-4xl">Get in touch with our team</h1>
+              <p className="mt-3 max-w-2xl text-slate-500">
+                Contact us for product selection, quotation and technical support.
+              </p>
+            </div>
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600">
+              <Send size={16} className="text-blue-700" />
+              Fast product consultation
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Contact Information</h2>
-            <div className="space-y-4 mb-8">
-              {contactItems.map((item) => (
-                <div key={item.label} className="flex items-start space-x-4 bg-white rounded-lg shadow-sm p-4">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <item.icon size={18} className="text-blue-700" />
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="space-y-6">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">Contact Information</p>
+              <div className="mt-5 space-y-4">
+                {contactItems.map((item) => (
+                  <div key={item.label} className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+                      <item.icon size={20} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm text-slate-500">{item.label}</div>
+                      {item.href ? (
+                        <a href={item.href} className="break-all font-semibold text-slate-950 hover:text-blue-700">
+                          {item.value}
+                        </a>
+                      ) : (
+                        <div className="break-all font-semibold text-slate-950">{item.value}</div>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-sm text-gray-500">{item.label}</div>
-                    {item.href ? (
-                      <a href={item.href} className="font-medium text-gray-900 hover:text-blue-700">
-                        {item.value}
-                      </a>
-                    ) : (
-                      <div className="font-medium text-gray-900">{item.value}</div>
-                    )}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {wechatQrcode && (
-              <div className="bg-white rounded-lg shadow-sm p-4 mb-8">
-                <h3 className="font-semibold text-gray-900 mb-3">WeChat</h3>
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <img src={wechatQrcode} alt="WeChat QR code" className="h-36 w-36 rounded-lg border border-gray-100 bg-white object-contain p-2" />
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">WeChat</p>
+                <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <img src={wechatQrcode} alt="WeChat QR code" className="h-40 w-40 rounded-3xl border border-slate-200 bg-slate-50 object-contain p-3" />
                   <div>
-                    <div className="font-medium text-gray-900">Scan to contact us</div>
-                    <p className="mt-1 text-sm text-gray-500">Add us on WeChat for quick product consultation and quotation support.</p>
+                    <div className="text-lg font-semibold text-slate-950">Scan to contact us</div>
+                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                      Add us on WeChat for quick product consultation and quotation support.
+                    </p>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Send Us a Message</h2>
-            <div className="bg-white rounded-lg shadow-sm p-6">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">Send Message</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight">Tell us what you need</h2>
+            <p className="mt-3 text-sm text-slate-500">Our team will reply with product information, quotation and technical suggestions.</p>
+            <div className="mt-6">
               <ContactForm />
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
-
