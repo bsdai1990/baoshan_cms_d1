@@ -210,7 +210,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 text-slate-950">
+      <section className="bg-white py-16 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured Products</p>
@@ -220,12 +220,12 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
             {featuredProducts.map((product) => (
               <Link
                 key={product.id}
                 href={`/products/${product.slug}`}
-                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative aspect-square bg-gradient-to-br from-slate-50 to-blue-50">
                   {product.image_url ? (
@@ -236,18 +236,18 @@ export default function HomePage() {
                     />
                   ) : null}
                 </div>
-                <div className="p-5">
+                <div className="p-3">
                   {product.category && (
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                    <span className="line-clamp-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
                       {product.category.name}
                     </span>
                   )}
-                  <h3 className="mt-3 line-clamp-1 text-lg font-semibold group-hover:text-blue-700">{product.name}</h3>
-                  {product.summary && <p className="mt-2 line-clamp-2 text-sm text-slate-500">{product.summary}</p>}
-                  <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+                  <h3 className="mt-2 line-clamp-2 min-h-10 text-sm font-semibold leading-5 group-hover:text-blue-700">{product.name}</h3>
+                  {product.summary && <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">{product.summary}</p>}
+                  <div className="mt-3 flex items-center justify-between gap-2 text-xs">
                     <span className="font-medium text-slate-400">{product.view_count ?? 0} views</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-blue-700">
-                      View details <ArrowRight size={14} />
+                      Details <ArrowRight size={12} />
                     </span>
                   </div>
                 </div>
