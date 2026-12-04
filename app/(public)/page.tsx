@@ -163,7 +163,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 text-slate-950">
+      <section className="bg-white pt-16 pb-10 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured Products</p>
@@ -173,7 +173,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
             {featuredProducts.map((product) => (
               <Link
                 key={product.id}
@@ -210,7 +210,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 text-slate-950">
+      <section className="bg-white py-10 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -221,7 +221,7 @@ export default function HomePage() {
               More news <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             {articles.map((article) => (
               <Link key={article.id} href={`/news/${article.slug}`} className="group flex gap-4 rounded-3xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:shadow-lg">
                 <div className="min-w-0 flex-1">
@@ -249,7 +249,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="bg-white py-16 text-slate-950">
+      <section className="bg-white pt-8 pb-16 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
             <div>
