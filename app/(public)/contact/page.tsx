@@ -13,6 +13,7 @@ export const revalidate = 3600;
 
 export default async function ContactPage() {
   const settingsMap = await getSettingsMap();
+  const wechatQrcode = settingsMap.wechat_qrcode;
 
   const contactItems = [
     {
@@ -73,6 +74,19 @@ export default async function ContactPage() {
                 </div>
               ))}
             </div>
+
+            {wechatQrcode && (
+              <div className="bg-white rounded-lg shadow-sm p-4 mb-8">
+                <h3 className="font-semibold text-gray-900 mb-3">WeChat</h3>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                  <img src={wechatQrcode} alt="WeChat QR code" className="h-36 w-36 rounded-lg border border-gray-100 bg-white object-contain p-2" />
+                  <div>
+                    <div className="font-medium text-gray-900">Scan to contact us</div>
+                    <p className="mt-1 text-sm text-gray-500">Add us on WeChat for quick product consultation and quotation support.</p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="bg-white rounded-lg shadow-sm p-4">
               <h3 className="font-semibold text-gray-900 mb-3">Company Location</h3>

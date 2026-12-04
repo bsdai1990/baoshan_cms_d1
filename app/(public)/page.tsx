@@ -8,6 +8,7 @@ import {
   getPublicBanners,
   getPublicProductCategories,
   getPublicProducts,
+  getPublicSettingsMap,
 } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
 
@@ -57,7 +58,9 @@ export default function HomePage() {
   const recommendedProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
   const featuredProducts = pickTopViewedProductsByCategory(products, categories);
   const articles = getLatestBtonArticles();
+  const settingsMap = getPublicSettingsMap();
   const heroBanner = banners[0];
+  const wechatQrcode = settingsMap.wechat_qrcode;
 
   const heroProducts = recommendedProducts.slice(0, 3);
 
@@ -243,8 +246,42 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section className="bg-slate-50 py-16 text-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 rounded-[2rem] bg-white p-8 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Contact</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight">Get in touch with our team</h2>
+              <p className="mt-4 max-w-2xl text-slate-500">
+                Contact us for product selection, quotation and technical support.
+              </p>
+              <div className="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-3">
+                <div>
+                  <div className="font-semibold text-slate-950">Phone</div>
+                  <div className="mt-1">{settingsMap.company_phone ?? "021-XXXXXXXX"}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-950">Email</div>
+                  <div className="mt-1 break-all">{settingsMap.company_email ?? "info@example.com"}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-950">Address</div>
+                  <div className="mt-1">{settingsMap.company_address ?? "Baoshan District, Shanghai"}</div>
+                </div>
+              </div>
+            </div>
+
+            {wechatQrcode && (
+              <div className="w-full rounded-3xl border border-slate-200 bg-slate-50 p-4 text-center sm:w-52">
+                <img src={wechatQrcode} alt="WeChat QR code" className="mx-auto h-40 w-40 rounded-2xl bg-white object-contain p-2" />
+                <div className="mt-3 text-sm font-semibold text-slate-900">WeChat</div>
+                <p className="mt-1 text-xs text-slate-500">Scan to contact us</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
     </div>
   );
 }
-
