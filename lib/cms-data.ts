@@ -315,7 +315,7 @@ export async function getProducts(options?: {
     FROM bton_products p
     LEFT JOIN bton_product_categories c ON c.id = p.category_id
     ${whereClause}
-    ORDER BY p.sort_order ASC, p.created_at DESC
+    ORDER BY p.is_featured DESC, p.sort_order ASC, p.created_at DESC
     ${limitClause}`,
     params
   );
