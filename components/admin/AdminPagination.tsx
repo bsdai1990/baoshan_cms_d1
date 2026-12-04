@@ -2,8 +2,19 @@
 
 import { ADMIN_PAGE_SIZE_OPTIONS } from "@/lib/admin-pagination";
 
-function pageHref(basePath: string, page: number, pageSize: number) {
-  return `${basePath}?page=${page}&pageSize=${pageSize}`;
+type PaginationQuery = Record<string, string | number | null | undefined>;
+
+function pageHref(basePath: string, page: number, pageSize: number, query?: PaginationQuery) {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  params.set("pageSize", String(pageSize));
+
+  Object.entries(query ?? {}).forEach(([key, value]) => {
+    if (value === null || value === undefined || value === "") return;
+    params.set(key, String(value));
+  });
+
+  return `${basePath}?${params.toString()}`;
 }
 
 export default function AdminPagination({
@@ -14,6 +25,7 @@ export default function AdminPagination({
   pageSize,
   start,
   end,
+  query,
 }: {
   basePath: string;
   total: number;
@@ -22,7 +34,12 @@ export default function AdminPagination({
   pageSize: number;
   start: number;
   end: number;
+  query?: PaginationQuery;
 }) {
+  const hiddenQueryEntries = Object.entries(query ?? {}).filter(
+    ([, value]) => value !== null && value !== undefined && value !== ""
+  );
+
   return (
     <div className="flex flex-col gap-3 border-t bg-gray-50 px-4 py-3 text-sm text-gray-600 md:flex-row md:items-center md:justify-between">
       <div>
@@ -34,6 +51,9 @@ export default function AdminPagination({
       <div className="flex flex-wrap items-center gap-3">
         <form action={basePath} className="flex items-center gap-2">
           <input type="hidden" name="page" value="1" />
+          {hiddenQueryEntries.map(([key, value]) => (
+            <input key={key} type="hidden" name={key} value={String(value)} />
+          ))}
           <label htmlFor={`${basePath}-page-size`} className="text-gray-500">
             每页
           </label>
@@ -56,7 +76,7 @@ export default function AdminPagination({
 
         <div className="flex items-center gap-2">
           <Link
-            href={pageHref(basePath, Math.max(1, currentPage - 1), pageSize)}
+            href={pageHref(basePath, Math.max(1, currentPage - 1), pageSize, query)}
             aria-disabled={currentPage <= 1}
             className={`rounded-md border px-3 py-1 ${
               currentPage <= 1
@@ -70,7 +90,7 @@ export default function AdminPagination({
             第 <span className="font-medium text-gray-900">{currentPage}</span> / {totalPages} 页
           </span>
           <Link
-            href={pageHref(basePath, Math.min(totalPages, currentPage + 1), pageSize)}
+            href={pageHref(basePath, Math.min(totalPages, currentPage + 1), pageSize, query)}
             aria-disabled={currentPage >= totalPages}
             className={`rounded-md border px-3 py-1 ${
               currentPage >= totalPages

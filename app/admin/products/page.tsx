@@ -11,16 +11,30 @@ type AdminProductsPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function getParam(params: Record<string, string | string[] | undefined> | undefined, key: string) {
+  const value = params?.[key];
+  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
+}
+
 export const metadata: Metadata = { title: "产品管理 - 后台" };
 
 export default async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const params = searchParams ? await searchParams : undefined;
   const { page, pageSize } = parseAdminPagination(params);
-  const [categories, products] = await Promise.all([
+  const selectedCategoryId = getParam(params, "category").trim();
+  const searchTerm = getParam(params, "search").trim();
+  const paginationQuery = { category: selectedCategoryId, search: searchTerm };
+  const [categories, products, allProducts] = await Promise.all([
     getProductCategories(),
+    getProducts({
+      includeImages: false,
+      categoryId: selectedCategoryId || undefined,
+      search: searchTerm || undefined,
+    }),
     getProducts({ includeImages: false }),
   ]);
   const pagination = paginateItems(products, page, pageSize);
+  const hasFilters = Boolean(selectedCategoryId || searchTerm);
 
   return (
     <div>
@@ -33,6 +47,53 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           <Plus size={16} /> 添加产品
         </Link>
       </div>
+
+      <form action="/admin/products" className="mb-4 rounded-lg bg-white p-4 shadow-sm">
+        <input type="hidden" name="page" value="1" />
+        <input type="hidden" name="pageSize" value={pageSize} />
+        <div className="grid gap-3 md:grid-cols-[1fr_1fr_auto_auto] md:items-end">
+          <div>
+            <label htmlFor="product-search" className="mb-1 block text-sm font-medium text-gray-700">{"\u4ea7\u54c1\u540d\u79f0\u641c\u7d22"}</label>
+            <input
+              id="product-search"
+              name="search"
+              defaultValue={searchTerm}
+              placeholder={"\u8bf7\u8f93\u5165\u4ea7\u54c1\u540d\u79f0\u6216 Slug"}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+          <div>
+            <label htmlFor="product-category" className="mb-1 block text-sm font-medium text-gray-700">{"\u4ea7\u54c1\u7c7b\u76ee"}</label>
+            <select
+              id="product-category"
+              name="category"
+              defaultValue={selectedCategoryId}
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="">{"\u5168\u90e8\u7c7b\u76ee"}</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="submit"
+            className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800"
+          >
+            {"\u7b5b\u9009"}
+          </button>
+          <Link
+            href={`/admin/products?pageSize=${pageSize}`}
+            className={`rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium transition-colors ${
+              hasFilters ? "bg-white text-gray-700 hover:bg-gray-50" : "pointer-events-none bg-gray-100 text-gray-400"
+            }`}
+          >
+            {"\u91cd\u7f6e"}
+          </Link>
+        </div>
+      </form>
 
       <div className="overflow-hidden rounded-lg bg-white shadow-sm">
         <div className="overflow-x-auto">
@@ -103,6 +164,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
           pageSize={pagination.pageSize}
           start={pagination.start}
           end={pagination.end}
+          query={paginationQuery}
         />
       </div>
 
@@ -113,7 +175,7 @@ export default async function AdminProductsPage({ searchParams }: AdminProductsP
             <div key={category.id} className="rounded-lg bg-white p-3 text-center shadow-sm">
               <div className="text-sm font-medium text-gray-900">{category.name}</div>
               <div className="mt-0.5 text-xs text-gray-400">
-                {products.filter((product) => product.category?.slug === category.slug).length} 个产品
+                {allProducts.filter((product) => product.category?.slug === category.slug).length} 个产品
               </div>
             </div>
           ))}

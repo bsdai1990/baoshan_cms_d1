@@ -247,6 +247,7 @@ export async function getProducts(options?: {
   limit?: number;
   slug?: string;
   id?: string;
+  search?: string;
   includeImages?: boolean;
 }) {
   const clauses: string[] = [];
@@ -276,6 +277,12 @@ export async function getProducts(options?: {
   if (options?.id) {
     clauses.push("p.id = ?");
     params.push(options.id);
+  }
+  const search = options?.search?.trim();
+  if (search) {
+    clauses.push("(p.name LIKE ? OR p.slug LIKE ?)");
+    const keyword = `%${search}%`;
+    params.push(keyword, keyword);
   }
 
   const whereClause = clauses.length > 0 ? `WHERE ${clauses.join(" AND ")}` : "";
