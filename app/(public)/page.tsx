@@ -1,4 +1,4 @@
-﻿import { ArrowRight, Layers3, Sparkles } from "lucide-react";
+﻿import { ArrowRight, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,15 +17,6 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = false;
-
-const gradients = [
-  "from-blue-600 to-cyan-500",
-  "from-indigo-600 to-blue-500",
-  "from-cyan-600 to-teal-500",
-  "from-sky-600 to-indigo-500",
-  "from-blue-700 to-slate-600",
-  "from-violet-600 to-blue-500",
-];
 
 type PublicProduct = ReturnType<typeof getPublicProducts>[number];
 
@@ -67,12 +58,6 @@ export default function HomePage() {
   const featuredProducts = pickTopViewedProductsByCategory(products, categories);
   const articles = getLatestBtonArticles();
   const heroBanner = banners[0];
-
-  const categoryCards = categories.slice(0, 6).map((category, index) => ({
-    ...category,
-    count: products.filter((product) => product.category?.slug === category.slug).length,
-    gradient: gradients[index % gradients.length],
-  }));
 
   const heroProducts = recommendedProducts.slice(0, 3);
 
@@ -168,44 +153,6 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-950 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Product Categories</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight">Browse by network requirement</h2>
-            </div>
-            <Link href="/products" className="inline-flex items-center gap-2 text-cyan-300 hover:text-cyan-200">
-              View all categories <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {categoryCards.map((category) => (
-              <Link
-                key={category.id}
-                href={`/products?category=${category.slug}`}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition-all hover:-translate-y-1 hover:bg-white/[0.08]"
-              >
-                <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${category.gradient}`}>
-                  <Layers3 size={22} />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold group-hover:text-cyan-200">{category.name}</h3>
-                <p className="mt-3 min-h-12 text-sm text-slate-400">
-                  {category.description ?? "Explore reliable products designed for optical communication applications."}
-                </p>
-                <div className="mt-5 flex items-center justify-between text-sm">
-                  <span className="text-slate-300">{category.count} products</span>
-                  <span className="inline-flex items-center gap-1 text-cyan-300">
-                    Explore <ArrowRight size={14} />
-                  </span>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>
