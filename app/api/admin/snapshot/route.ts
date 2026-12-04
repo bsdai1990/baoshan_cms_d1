@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+﻿import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
 
 import { getCurrentAdminSession } from "@/lib/admin-auth";
@@ -42,23 +42,25 @@ export async function POST() {
   }
 
   const env = await getSnapshotEnv();
-
-  if (!env.GITHUB_ACTIONS_TOKEN) {
-    return NextResponse.json(
-      {
-        error:
-          "Missing GITHUB_ACTIONS_TOKEN. Set it with `wrangler secret put GITHUB_ACTIONS_TOKEN`. The token must be allowed to trigger GitHub Actions workflows for this repository.",
-      },
-      { status: 500 }
-    );
-  }
-
   const owner = env.GITHUB_OWNER ?? "bsdai1990";
   const repo = env.GITHUB_REPO ?? "baoshan_cms_d1";
   const workflow = env.GITHUB_WORKFLOW_FILE ?? "refresh-snapshot.yml";
   const ref = env.GITHUB_REF ?? "main";
-  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/dispatches`;
   const actionsUrl = `https://github.com/${owner}/${repo}/actions/workflows/${workflow}`;
+
+  if (!env.GITHUB_ACTIONS_TOKEN) {
+    return NextResponse.json({
+      success: false,
+      setupRequired: true,
+      message:
+        "快照生成未配置 GitHub Actions Token。请在 Cloudflare Worker 中添加 GITHUB_ACTIONS_TOKEN secret 后再重试。",
+      details:
+        "需要一个可触发该仓库 workflow_dispatch 的 GitHub Token。配置命令：npx wrangler secret put GITHUB_ACTIONS_TOKEN",
+      actionsUrl,
+    });
+  }
+
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflow}/dispatches`;
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -82,7 +84,8 @@ export async function POST() {
     const body = await response.text();
     return NextResponse.json(
       {
-        error: `Failed to trigger GitHub Actions workflow (${response.status}). ${body}`,
+        error: `触发 GitHub Actions 失败（${response.status}）。请检查 token 权限、workflow 文件名和分支。${body}`,
+        actionsUrl,
       },
       { status: 502 }
     );
@@ -90,9 +93,7 @@ export async function POST() {
 
   return NextResponse.json({
     success: true,
-    message:
-      "已加入快照生成和部署队列，请等待几分钟让 GitHub Actions 完成。",
+    message: "已加入快照生成和部署队列，请等待几分钟让 GitHub Actions 完成。",
     actionsUrl,
   });
 }
-

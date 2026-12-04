@@ -1,14 +1,14 @@
-﻿name: Refresh Static Snapshot
+﻿name: Refresh public snapshot and deploy
 
 on:
   workflow_dispatch:
     inputs:
       source:
-        description: "Where this refresh was triggered from"
+        description: "Trigger source"
         required: false
         default: "manual"
       requested_at:
-        description: "Request timestamp"
+        description: "Requested at"
         required: false
         default: ""
 
@@ -16,13 +16,11 @@ permissions:
   contents: write
 
 jobs:
-  refresh-snapshot:
+  refresh-and-deploy:
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -34,26 +32,32 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate public snapshot from D1
+      - name: Generate public data snapshot
         run: npm run generate:public-data
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Generate product thumbnails
-        run: npm run generate:product-thumbnails
-
-      - name: Commit snapshot and thumbnails if changed
+      - name: Commit refreshed snapshot
         run: |
+          if git diff --quiet -- data/public-data.json; then
+            echo "No public snapshot changes."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- data/public-data.json public/uploads/products/thumbs; then
-            git add data/public-data.json public/uploads/products/thumbs
-            git commit -m "Refresh public data snapshot and thumbnails"
-            git push
-          else
-            echo "No snapshot or thumbnail changes to commit."
-          fi
+          git add data/public-data.json
+          git commit -m "Refresh public data snapshot"
+          git push
 
-      - name: Build Cloudflare bundle
+      - name: Build OpenNext app
         run: npm run cf:build
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Deploy to Cloudflare
+      - name: Deploy to Cloudflare Workers
         run: npm run cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

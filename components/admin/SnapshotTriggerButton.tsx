@@ -1,13 +1,15 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { RefreshCw, ExternalLink } from "lucide-react";
+import { AlertCircle, CheckCircle, ExternalLink, RefreshCw } from "lucide-react";
 
 import { requestAdmin } from "@/lib/admin-api";
 
 type SnapshotResponse = {
   success: boolean;
+  setupRequired?: boolean;
   message: string;
+  details?: string;
   actionsUrl?: string;
 };
 
@@ -32,15 +34,16 @@ export default function SnapshotTriggerButton() {
       });
       setResult(response);
     } catch (triggerError) {
-      setError(
-        triggerError instanceof Error
-          ? triggerError.message
-          : "触发快照生成失败。"
-      );
+      setError(triggerError instanceof Error ? triggerError.message : "触发快照生成失败");
     } finally {
       setLoading(false);
     }
   };
+
+  const resultStyle = result?.success
+    ? "border-green-200 bg-green-50 text-green-800"
+    : "border-amber-200 bg-amber-50 text-amber-800";
+  const ResultIcon = result?.success ? CheckCircle : AlertCircle;
 
   return (
     <div className="space-y-4">
@@ -48,34 +51,35 @@ export default function SnapshotTriggerButton() {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-semibold px-5 py-2.5 rounded-lg transition-colors"
+        className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-blue-800 disabled:bg-blue-400"
       >
         <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
         {loading ? "启动中..." : "生成快照并部署"}
       </button>
 
       {result && (
-        <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-800">
-          <p className="font-medium">{result.message}</p>
-          {result.actionsUrl && (
-            <a
-              href={result.actionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 mt-2 text-green-700 underline"
-            >
-              View GitHub Actions <ExternalLink size={13} />
-            </a>
-          )}
+        <div className={`rounded-lg border p-4 text-sm ${resultStyle}`}>
+          <div className="flex items-start gap-2">
+            <ResultIcon size={16} className="mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="font-medium">{result.message}</p>
+              {result.details && <p className="mt-2 leading-relaxed">{result.details}</p>}
+              {result.actionsUrl && (
+                <a
+                  href={result.actionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 underline"
+                >
+                  查看 GitHub Actions <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
-      {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
     </div>
   );
 }
-
