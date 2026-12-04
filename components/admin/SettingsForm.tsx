@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { CheckCircle, Save } from "lucide-react";
 import { useState } from "react";
@@ -12,6 +12,7 @@ const labelMap: Record<string, string> = {
   company_name: "公司名称",
   company_address: "公司地址",
   company_phone: "联系电话",
+  contact_wechat_whatsapp: "WeChat / WhatsApp",
   company_email: "联系邮箱",
   icp_number: "备案号",
   about_content: "关于我们内容",
@@ -134,6 +135,7 @@ export default function SettingsForm({ settings }: { settings: SiteSetting[] }) 
     "company_name",
     "company_address",
     "company_phone",
+    "contact_wechat_whatsapp",
     "company_email",
     "icp_number",
     "about_content",

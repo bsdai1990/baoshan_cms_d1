@@ -255,10 +255,14 @@ export default function HomePage() {
               <p className="mt-4 max-w-2xl text-slate-500">
                 Contact us for product selection, quotation and technical support.
               </p>
-              <div className="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-3">
+              <div className="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <div className="font-semibold text-slate-950">Phone</div>
                   <div className="mt-1">{settingsMap.company_phone ?? "021-XXXXXXXX"}</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-slate-950">WeChat / WhatsApp</div>
+                  <div className="mt-1">{settingsMap.contact_wechat_whatsapp ?? settingsMap.company_phone ?? "+86-13590418442"}</div>
                 </div>
                 <div>
                   <div className="font-semibold text-slate-950">Email</div>

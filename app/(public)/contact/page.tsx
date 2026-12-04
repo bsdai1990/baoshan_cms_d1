@@ -1,5 +1,5 @@
 ﻿import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import ContactForm from "@/components/public/ContactForm";
 import { getPublicSettingsMap as getSettingsMap } from "@/lib/public-data";
@@ -21,6 +21,12 @@ export default async function ContactPage() {
       label: "Phone",
       value: settingsMap.company_phone ?? "021-XXXXXXXX",
       href: `tel:${settingsMap.company_phone ?? ""}`,
+    },
+    {
+      icon: MessageCircle,
+      label: "WeChat / WhatsApp",
+      value: settingsMap.contact_wechat_whatsapp ?? settingsMap.company_phone ?? "+86-13590418442",
+      href: null,
     },
     {
       icon: Mail,
