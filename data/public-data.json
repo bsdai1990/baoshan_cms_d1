@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T01:31:01.282Z",
+  "generatedAt": "2026-12-04T02:18:39.606Z",
   "settings": [
     {
       "id": "30000000-0000-0000-0000-000000000008",
@@ -289,12 +289,12 @@
       "description": null,
       "specifications": "{\"Product Type\":\"Fiber Cable\"}",
       "image_url": "/uploads/products/bton-prod-351-0.png",
-      "is_featured": 1,
+      "is_featured": 0,
       "is_published": 1,
       "view_count": 0,
       "sort_order": 0,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-04 01:42:27",
       "category_ref_id": "bton-cat-fiber-cable",
       "category_ref_name": "Fiber Cable",
       "category_ref_slug": "fiber-cable",
@@ -311,12 +311,12 @@
       "description": null,
       "specifications": "{\"Product Type\":\"Fiber Cable\"}",
       "image_url": "/uploads/products/bton-prod-350-0.png",
-      "is_featured": 1,
+      "is_featured": 0,
       "is_published": 1,
       "view_count": 0,
       "sort_order": 1,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-04 01:42:35",
       "category_ref_id": "bton-cat-fiber-cable",
       "category_ref_name": "Fiber Cable",
       "category_ref_slug": "fiber-cable",
@@ -333,12 +333,12 @@
       "description": "Key Features  Ideal for outside cabling application  7.0mm or 5.0mm Jacket  Pressure resistance  Fully water-blocked IP67  Moisture blocking loose tubes  Fiber 2 core  Easy Operation reliable and cost-effective  The",
       "specifications": "{\"Product Type\":\"Fiber Cable\",\"Summary\":\"Key Features  Ideal for outside cabling application  7.0mm or 5.0mm Jacket  Pressure resistance  Fully water-blocked IP67  Moisture blocking loose tubes  Fiber 2 core  Easy Operation reliable and cost-effective  The\"}",
       "image_url": "/uploads/products/bton-prod-349-0.png",
-      "is_featured": 1,
+      "is_featured": 0,
       "is_published": 1,
       "view_count": 0,
       "sort_order": 2,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-04 01:42:43",
       "category_ref_id": "bton-cat-fiber-cable",
       "category_ref_name": "Fiber Cable",
       "category_ref_slug": "fiber-cable",
@@ -360,7 +360,7 @@
       "view_count": 1,
       "sort_order": 3,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-04 01:42:52",
       "category_ref_id": "bton-cat-100g-qsfp28-transceiver",
       "category_ref_name": "100G QSFP28 Transceiver",
       "category_ref_slug": "100g-qsfp28-transceiver",
@@ -382,7 +382,7 @@
       "view_count": 0,
       "sort_order": 4,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:03:45",
+      "updated_at": "2026-12-04 01:43:01",
       "category_ref_id": "bton-cat-100g-qsfp28-transceiver",
       "category_ref_name": "100G QSFP28 Transceiver",
       "category_ref_slug": "100g-qsfp28-transceiver",
@@ -443,12 +443,12 @@
       "description": "Order Model\nPart Number\nDescription\nDocument\nBT-SFP+-LR\n10G SFP+ LR 1310nm 10km LC Optical Transceiver\nCLICK\nBT-SFP+-LR\n10G SFP+ LR 1310nm 20km LC Optical Transceiver\nCLICK\n\nSpecifications\n10Gbps 1310nm 20km LC SFP+ Transceiver\nFeatures\n* Optical interface compliant to IEEE 802.3ae 10GBASE-LR\n* Electrical interface compliant to SFF-8431\n* Hot Pluggable\n* 1310nm DFB transmitter, PIN photo-detector\n* Operating case temperature: 0 to 70 &deg;C, extending temp.: -40~85℃\n* Low power consumption\n* Applicable for 10km/20km SMF connection\n* All-metal housing for superior EMI performance\n* Advanced firmware allow customer system encryption information to be stored in transceiver\n* Cost effective SFP+ solution, enables higher port densities and greater bandwidth\nApplications\n* 10GBASE-LR at 10.3125Gbps\n* 10GBASE-LW at 9.953Gbps\n* Other optical links",
       "specifications": "{\"Product Type\":\"10G SFP+ Transceiver\",\"Part Number\":\"BT-SFP+-LR\",\"Summary\":\"The SFP+ Transceiver is designed for 8.5G/10G Fiber Channel and 10GB applications.\"}",
       "image_url": "/uploads/products/sfp-plus-lr-293-local-1.webp",
-      "is_featured": 0,
+      "is_featured": 1,
       "is_published": 1,
       "view_count": 0,
       "sort_order": 7,
       "created_at": "2026-12-03 07:03:45",
-      "updated_at": "2026-12-03 07:51:51",
+      "updated_at": "2026-12-04 01:42:17",
       "category_ref_id": "bton-cat-10g-sfp-plus-transceiver",
       "category_ref_name": "10G SFP+ Transceiver",
       "category_ref_slug": "10g-sfp-plus-transceiver",
@@ -2947,14 +2947,6 @@
       "created_at": "2026-12-03 07:03:45"
     },
     {
-      "id": "bton-prod-222-img-0",
-      "product_id": "bton-prod-222",
-      "image_url": "/uploads/products/bton-prod-222-0.jpg",
-      "alt_text": "QSFP28 LR4",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
-    },
-    {
       "id": "bton-prod-223-img-0",
       "product_id": "bton-prod-223",
       "image_url": "/uploads/products/bton-prod-223-0.jpg",
@@ -3067,36 +3059,28 @@
       "created_at": "2026-12-03 07:03:45"
     },
     {
-      "id": "bton-prod-293-local-1",
-      "product_id": "bton-prod-293",
-      "image_url": "/uploads/products/sfp-plus-lr-293-local-1.webp",
-      "alt_text": "SFP+ LR image 1",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:51:51"
-    },
-    {
-      "id": "bton-prod-293-local-2",
+      "id": "1a763f6a-fada-4af5-acf0-363895e5531b",
       "product_id": "bton-prod-293",
       "image_url": "/uploads/products/sfp-plus-lr-293-local-2.webp",
-      "alt_text": "SFP+ LR image 2",
-      "sort_order": 1,
-      "created_at": "2026-12-03 07:51:51"
+      "alt_text": "SFP+ LR",
+      "sort_order": 0,
+      "created_at": "2026-12-04 01:42:17"
     },
     {
-      "id": "bton-prod-293-local-3",
+      "id": "8fcee0c4-52ef-4f41-b47c-c394501901fc",
       "product_id": "bton-prod-293",
       "image_url": "/uploads/products/sfp-plus-lr-293-local-3.webp",
-      "alt_text": "SFP+ LR image 3",
-      "sort_order": 2,
-      "created_at": "2026-12-03 07:51:51"
+      "alt_text": "SFP+ LR",
+      "sort_order": 1,
+      "created_at": "2026-12-04 01:42:17"
     },
     {
-      "id": "bton-prod-293-local-4",
+      "id": "d882206e-73c5-4794-9b66-efd2b8154d9b",
       "product_id": "bton-prod-293",
       "image_url": "/uploads/products/sfp-plus-lr-293-local-4.webp",
-      "alt_text": "SFP+ LR image 4",
-      "sort_order": 3,
-      "created_at": "2026-12-03 07:51:51"
+      "alt_text": "SFP+ LR",
+      "sort_order": 2,
+      "created_at": "2026-12-04 01:42:17"
     },
     {
       "id": "bton-prod-294-local-1",
@@ -3451,14 +3435,6 @@
       "created_at": "2026-12-03 07:03:45"
     },
     {
-      "id": "bton-prod-336-img-0",
-      "product_id": "bton-prod-336",
-      "image_url": "/uploads/products/bton-prod-336-0.jpg",
-      "alt_text": "QSFP28 ZR4",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
-    },
-    {
       "id": "bton-prod-337-img-0",
       "product_id": "bton-prod-337",
       "image_url": "/uploads/products/bton-prod-337-0.jpg",
@@ -3503,30 +3479,6 @@
       "product_id": "bton-prod-342",
       "image_url": "/uploads/products/bton-prod-342-0.jpg",
       "alt_text": "ST Duplex 1*9",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
-    },
-    {
-      "id": "bton-prod-349-img-0",
-      "product_id": "bton-prod-349",
-      "image_url": "/uploads/products/bton-prod-349-0.png",
-      "alt_text": "CPRI Cables SM 60M",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
-    },
-    {
-      "id": "bton-prod-350-img-0",
-      "product_id": "bton-prod-350",
-      "image_url": "/uploads/products/bton-prod-350-0.png",
-      "alt_text": "FIBER OPTIC PATCH CORE SM",
-      "sort_order": 0,
-      "created_at": "2026-12-03 07:03:45"
-    },
-    {
-      "id": "bton-prod-351-img-0",
-      "product_id": "bton-prod-351",
-      "image_url": "/uploads/products/bton-prod-351-0.png",
-      "alt_text": "CPRI Cables MM 3M",
       "sort_order": 0,
       "created_at": "2026-12-03 07:03:45"
     },
