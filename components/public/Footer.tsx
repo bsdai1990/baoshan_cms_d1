@@ -28,10 +28,7 @@ export default function Footer({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company info */}
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
-                <span className="text-white font-bold text-sm">Optical</span>
-              </div>
+            <div className="mb-4">
               <span className="text-white font-bold text-lg">{siteName}</span>
             </div>
             <p className="text-sm text-gray-400 mb-4">{description}</p>

@@ -21,11 +21,8 @@ export default function Header({
     <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-blue-700 rounded flex items-center justify-center">
-              <span className="text-white font-bold text-sm">Optical</span>
-            </div>
+          {/* Brand */}
+          <Link href="/" className="flex items-center">
             <div>
               <div className="font-bold text-blue-800 text-lg leading-tight">
                 {siteName}

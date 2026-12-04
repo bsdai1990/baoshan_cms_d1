@@ -41,10 +41,7 @@ export default function AdminSidebar() {
   return (
     <aside className="w-56 bg-gray-900 text-gray-300 flex flex-col flex-shrink-0">
       <div className="p-4 border-b border-gray-700">
-        <div className="flex items-center space-x-2">
-          <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center">
-            <span className="text-white font-bold text-xs">B</span>
-          </div>
+        <div className="flex items-center">
           <div>
             <div className="text-white font-semibold text-sm">Baoshan Optical</div>
             <div className="text-xs text-gray-500">后台管理</div>
