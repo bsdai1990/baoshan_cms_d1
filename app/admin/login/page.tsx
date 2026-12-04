@@ -64,7 +64,6 @@ export default function LoginPage() {
           <button type="submit" disabled={loading} className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-semibold py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2">
             {loading ? <><span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />登录中...</> : "登录"}
           </button>
-          <p className="text-xs text-gray-400 text-center">默认账号： admin@example.com / Admin@123456</p>
         </form>
       </div>
     </div>
