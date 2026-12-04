@@ -1,5 +1,18 @@
+import { getPublicSettingsMap } from "@/lib/public-data";
+
 export const SITE_URL = "https://www.ysourcetech.com";
-export const SITE_NAME = "Baoshan Optical";
+export const SITE_NAME = "Shenzhen BTON Communication Co., Ltd";
+
+export function getSeoSiteName() {
+  return getPublicSettingsMap().site_name ?? SITE_NAME;
+}
+
+export function getSeoSiteDescription() {
+  return (
+    getPublicSettingsMap().site_tagline ??
+    "Professional optical communication products and solutions."
+  );
+}
 
 export function absoluteUrl(pathOrUrl?: string | null) {
   if (!pathOrUrl) return SITE_URL;

@@ -11,11 +11,14 @@ import {
   getPublicSettingsMap,
 } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
+import { getSeoSiteDescription, getSeoSiteName } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Baoshan Optical - Professional Optical Communication Products",
-  description: "Optical transceivers, AOC, DAC and connectivity products for modern carrier, data center and enterprise networks.",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: { absolute: `${getSeoSiteName()} - ${getSeoSiteDescription()}` },
+    description: getSeoSiteDescription(),
+  };
+}
 
 export const revalidate = false;
 

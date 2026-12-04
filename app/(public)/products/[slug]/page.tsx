@@ -8,7 +8,7 @@ import {
   getPublicProducts,
 } from "@/lib/public-data";
 import { getProductThumbnailUrl } from "@/lib/product-image";
-import { absoluteUrl, SITE_NAME, truncateDescription } from "@/lib/seo";
+import { absoluteUrl, getSeoSiteName, truncateDescription } from "@/lib/seo";
 import ProductImageViewer from "@/components/public/ProductImageViewer";
 import ProductViewTracker from "@/components/public/ProductViewTracker";
 
@@ -31,13 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const specs = (product.specifications as Record<string, string> | null) ?? {};
   const productType = product.category?.name ?? specs["Product Type"] ?? "Optical Product";
+  const siteName = getSeoSiteName();
   const title = product.name.toLowerCase().includes(productType.toLowerCase())
     ? product.name
     : `${product.name} ${productType}`;
   const description = truncateDescription(
     product.summary ||
       product.description ||
-      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${SITE_NAME}.`
+      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${siteName}.`
   );
   const canonicalPath = `/products/${product.slug}`;
   const imageUrl = product.image_url ? absoluteUrl(product.image_url) : undefined;
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      title: `${title} | ${siteName}`,
       description,
       url: canonicalPath,
       type: "website",
@@ -95,10 +96,11 @@ export default async function ProductDetailPage({ params }: Props) {
   const primarySpecs = getPrimarySpecs(specs);
   const specEntries = Object.entries(specs);
   const productType = product.category?.name ?? specs["Product Type"] ?? "Optical Product";
+  const siteName = getSeoSiteName();
   const seoDescription = truncateDescription(
     product.summary ||
       product.description ||
-      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${SITE_NAME}.`,
+      `${product.name} is a ${productType} for optical communication networks. View specifications and request a quote from ${siteName}.`,
     220
   );
   const productUrl = absoluteUrl(`/products/${product.slug}`);
@@ -116,7 +118,7 @@ export default async function ProductDetailPage({ params }: Props) {
     category: productType,
     brand: {
       "@type": "Brand",
-      name: SITE_NAME,
+      name: siteName,
     },
     additionalProperty: specEntries.map(([name, value]) => ({
       "@type": "PropertyValue",
