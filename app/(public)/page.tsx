@@ -27,13 +27,45 @@ const gradients = [
   "from-violet-600 to-blue-500",
 ];
 
+type PublicProduct = ReturnType<typeof getPublicProducts>[number];
+
+function pickTopViewedProductsByCategory(products: PublicProduct[], categories: ReturnType<typeof getPublicProductCategories>) {
+  const topByCategory = new Map<string, PublicProduct>();
+
+  for (const product of products) {
+    if (!product.category_id) continue;
+    const current = topByCategory.get(product.category_id);
+    const currentViews = current?.view_count ?? 0;
+    const productViews = product.view_count ?? 0;
+
+    if (
+      !current ||
+      productViews > currentViews ||
+      (productViews === currentViews && product.sort_order < current.sort_order)
+    ) {
+      topByCategory.set(product.category_id, product);
+    }
+  }
+
+  return categories
+    .map((category) => topByCategory.get(category.id))
+    .filter((product): product is PublicProduct => Boolean(product));
+}
+
+function getLatestBtonArticles() {
+  const allArticles = getPublicArticles({ publishedOnly: true });
+  const btonArticles = allArticles.filter((article) => article.id.startsWith("bton-news-"));
+  return (btonArticles.length > 0 ? btonArticles : allArticles).slice(0, 3);
+}
+
 
 export default function HomePage() {
   const banners = getPublicBanners({ activeOnly: true });
   const categories = getPublicProductCategories();
   const products = getPublicProducts({ publishedOnly: true });
-  const featuredProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
-  const articles = getPublicArticles({ publishedOnly: true, limit: 3 });
+  const recommendedProducts = getPublicProducts({ publishedOnly: true, featuredOnly: true, limit: 6 });
+  const featuredProducts = pickTopViewedProductsByCategory(products, categories);
+  const articles = getLatestBtonArticles();
   const heroBanner = banners[0];
 
   const categoryCards = categories.slice(0, 6).map((category, index) => ({
@@ -42,7 +74,7 @@ export default function HomePage() {
     gradient: gradients[index % gradients.length],
   }));
 
-  const heroProducts = featuredProducts.slice(0, 3);
+  const heroProducts = recommendedProducts.slice(0, 3);
 
   return (
     <div className="bg-slate-950 text-white">
@@ -182,9 +214,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Featured Products</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight">Clean product cards for faster decision-making</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight">Top viewed product from each category</h2>
             <p className="mt-4 text-slate-500">
-              Product cards use compressed square thumbnails, clear categories and short descriptions for a modern catalog experience.
+              One leading product is selected from every category by view count, with category order used as a stable fallback.
             </p>
           </div>
 
@@ -212,8 +244,11 @@ export default function HomePage() {
                   )}
                   <h3 className="mt-3 line-clamp-1 text-lg font-semibold group-hover:text-blue-700">{product.name}</h3>
                   {product.summary && <p className="mt-2 line-clamp-2 text-sm text-slate-500">{product.summary}</p>}
-                  <div className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700">
-                    View details <ArrowRight size={14} />
+                  <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+                    <span className="font-medium text-slate-400">{product.view_count ?? 0} views</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-blue-700">
+                      View details <ArrowRight size={14} />
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -227,7 +262,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Insights</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight">Latest industry updates</h2>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight">Latest BTON news updates</h2>
             </div>
             <Link href="/news" className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900">
               More news <ArrowRight size={16} />

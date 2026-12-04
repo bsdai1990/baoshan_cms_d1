@@ -5,6 +5,7 @@ type ProductSnapshotRow = Omit<Product, "category" | "specifications" | "is_feat
   specifications: unknown;
   is_featured: number | boolean;
   is_published: number | boolean;
+  view_count?: number | string | null;
   category_ref_id: string | null;
   category_ref_name: string | null;
   category_ref_slug: string | null;
@@ -111,6 +112,7 @@ function mapProduct(row: ProductSnapshotRow): Product {
     image_urls: normalizeProductImageUrls([row.image_url, ...images.map((image) => image.image_url)]),
     is_featured: asBoolean(row.is_featured),
     is_published: asBoolean(row.is_published),
+    view_count: Number(row.view_count ?? 0),
     sort_order: Number(row.sort_order ?? 0),
     created_at: row.created_at,
     updated_at: row.updated_at,

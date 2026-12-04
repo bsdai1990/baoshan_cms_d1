@@ -58,6 +58,7 @@ const productsSql = useBtonProducts
       p.image_url,
       p.is_featured,
       p.is_published,
+      COALESCE(v.view_count, 0) AS view_count,
       p.sort_order,
       p.created_at,
       p.updated_at,
@@ -69,6 +70,7 @@ const productsSql = useBtonProducts
       c.created_at AS category_ref_created_at
     FROM bton_products p
     LEFT JOIN bton_product_categories c ON c.id = p.category_id
+    LEFT JOIN product_view_stats v ON v.product_id = p.id
     ORDER BY p.sort_order ASC, p.created_at DESC`
   : `SELECT
       p.id,
@@ -81,6 +83,7 @@ const productsSql = useBtonProducts
       p.image_url,
       p.is_featured,
       p.is_published,
+      COALESCE(v.view_count, 0) AS view_count,
       p.sort_order,
       p.created_at,
       p.updated_at,
@@ -92,6 +95,7 @@ const productsSql = useBtonProducts
       c.created_at AS category_ref_created_at
     FROM products p
     LEFT JOIN product_categories c ON c.id = p.category_id
+    LEFT JOIN product_view_stats v ON v.product_id = p.id
     ORDER BY p.sort_order ASC, p.created_at DESC`;
 const productImagesSql = useBtonProducts
   ? "SELECT id, product_id, image_url, alt_text, sort_order, created_at FROM bton_product_images ORDER BY product_id ASC, sort_order ASC, created_at ASC"

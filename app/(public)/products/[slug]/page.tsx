@@ -10,6 +10,7 @@ import {
 import { getProductThumbnailUrl } from "@/lib/product-image";
 import { absoluteUrl, SITE_NAME, truncateDescription } from "@/lib/seo";
 import ProductImageViewer from "@/components/public/ProductImageViewer";
+import ProductViewTracker from "@/components/public/ProductViewTracker";
 
 export const dynamicParams = false;
 export const revalidate = false;
@@ -132,6 +133,7 @@ export default async function ProductDetailPage({ params }: Props) {
           __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <ProductViewTracker productId={product.id} slug={product.slug} />
       <div className="border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <nav className="flex flex-wrap items-center gap-2 text-sm text-slate-500">

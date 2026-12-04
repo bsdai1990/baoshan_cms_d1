@@ -40,6 +40,7 @@ export interface Product {
   image_url: string | null;
   is_featured: boolean;
   is_published: boolean;
+  view_count?: number;
   sort_order: number;
   created_at: string;
   updated_at: string;
