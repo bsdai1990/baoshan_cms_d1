@@ -11,6 +11,7 @@ import {
   Newspaper,
   Package,
   RefreshCw,
+  Tags,
   Settings,
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ import { requestAdmin } from "@/lib/admin-api";
 const navItems = [
   { href: "/admin/dashboard", icon: LayoutDashboard, label: "仪表盘" },
   { href: "/admin/products", icon: Package, label: "产品管理" },
+  { href: "/admin/product-categories", icon: Tags, label: "产品类目" },
   { href: "/admin/news", icon: Newspaper, label: "新闻管理" },
   { href: "/admin/banners", icon: ImageIcon, label: "横幅管理" },
   { href: "/admin/contacts", icon: MessageSquare, label: "留言管理" },

@@ -177,6 +177,13 @@ export type ProductInput = {
   sort_order: number;
 };
 
+export type ProductCategoryInput = {
+  name: string;
+  slug: string;
+  description: string | null;
+  sort_order: number;
+};
+
 export type ArticleInput = {
   title: string;
   slug: string;
@@ -227,7 +234,7 @@ export async function getBanners(options?: { activeOnly?: boolean }) {
 
 export async function getProductCategories() {
   const rows = await queryRows<CategoryRow[]>(
-    "SELECT id, name, slug, description, sort_order, created_at FROM product_categories ORDER BY sort_order ASC, created_at ASC"
+    "SELECT id, name, slug, description, sort_order, created_at FROM bton_product_categories ORDER BY sort_order ASC, created_at ASC"
   );
   return rows.map(mapCategory);
 }
@@ -298,8 +305,8 @@ export async function getProducts(options?: {
       c.description AS category_ref_description,
       c.sort_order AS category_ref_sort_order,
       c.created_at AS category_ref_created_at
-    FROM products p
-    LEFT JOIN product_categories c ON c.id = p.category_id
+    FROM bton_products p
+    LEFT JOIN bton_product_categories c ON c.id = p.category_id
     ${whereClause}
     ORDER BY p.sort_order ASC, p.created_at DESC
     ${limitClause}`,
@@ -320,7 +327,7 @@ async function getProductImagesByProductId(productIds: string[]) {
   const placeholders = uniqueIds.map(() => "?").join(", ");
   const rows = await queryRows<ProductImageRow[]>(
     `SELECT id, product_id, image_url, alt_text, sort_order, created_at
-     FROM product_images
+     FROM bton_product_images
      WHERE product_id IN (${placeholders})
      ORDER BY product_id ASC, sort_order ASC, created_at ASC`,
     uniqueIds
@@ -426,7 +433,7 @@ export async function getContacts(limit?: number) {
 }
 
 async function countRows(
-  table: "products" | "articles" | "banners" | "contact_submissions",
+  table: "bton_products" | "articles" | "banners" | "contact_submissions",
   options?: { unreadOnly?: boolean }
 ) {
   const clauses: string[] = [];
@@ -440,7 +447,7 @@ async function countRows(
 
 export async function getDashboardStats() {
   const [products, articles, banners, contacts, unreadContacts] = await Promise.all([
-    countRows("products"),
+    countRows("bton_products"),
     countRows("articles"),
     countRows("banners"),
     countRows("contact_submissions"),
@@ -538,11 +545,11 @@ export async function updateAdminAccount(input: {
 async function syncProductImages(productId: string, imageUrls: string[], primaryImageUrl: string | null, altText: string) {
   const additionalImages = normalizeProductImageUrls(imageUrls).filter((url) => url !== primaryImageUrl);
 
-  await executeStatement("DELETE FROM product_images WHERE product_id = ?", [productId]);
+  await executeStatement("DELETE FROM bton_product_images WHERE product_id = ?", [productId]);
 
   for (const [index, imageUrl] of additionalImages.entries()) {
     await executeStatement(
-      `INSERT INTO product_images (id, product_id, image_url, alt_text, sort_order)
+      `INSERT INTO bton_product_images (id, product_id, image_url, alt_text, sort_order)
        VALUES (?, ?, ?, ?, ?)`,
       [crypto.randomUUID(), productId, imageUrl, altText, index]
     );
@@ -555,7 +562,7 @@ export async function createProduct(input: ProductInput) {
   const primaryImageUrl = input.image_url ?? imageUrls[0] ?? null;
 
   await executeStatement(
-    `INSERT INTO products (
+    `INSERT INTO bton_products (
       id, category_id, name, slug, summary, description, specifications, image_url,
       is_featured, is_published, sort_order
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -583,7 +590,7 @@ export async function updateProduct(id: string, input: ProductInput) {
   const primaryImageUrl = input.image_url ?? imageUrls[0] ?? null;
 
   await executeStatement(
-    `UPDATE products SET
+    `UPDATE bton_products SET
       category_id = ?,
       name = ?,
       slug = ?,
@@ -615,7 +622,43 @@ export async function updateProduct(id: string, input: ProductInput) {
 }
 
 export async function deleteProduct(id: string) {
-  await executeStatement("DELETE FROM products WHERE id = ?", [id]);
+  await executeStatement("DELETE FROM bton_products WHERE id = ?", [id]);
+}
+
+export async function getProductCategoryById(id: string) {
+  const rows = await queryRows<CategoryRow[]>(
+    "SELECT id, name, slug, description, sort_order, created_at FROM bton_product_categories WHERE id = ? LIMIT 1",
+    [id]
+  );
+  return rows[0] ? mapCategory(rows[0]) : null;
+}
+
+export async function createProductCategory(input: ProductCategoryInput) {
+  const id = crypto.randomUUID();
+  await executeStatement(
+    `INSERT INTO bton_product_categories (id, name, slug, description, sort_order)
+     VALUES (?, ?, ?, ?, ?)`,
+    [id, input.name, input.slug, input.description, input.sort_order]
+  );
+  return getProductCategoryById(id);
+}
+
+export async function updateProductCategory(id: string, input: ProductCategoryInput) {
+  await executeStatement(
+    `UPDATE bton_product_categories SET
+      name = ?,
+      slug = ?,
+      description = ?,
+      sort_order = ?
+    WHERE id = ?`,
+    [input.name, input.slug, input.description, input.sort_order, id]
+  );
+  return getProductCategoryById(id);
+}
+
+export async function deleteProductCategory(id: string) {
+  await executeStatement("UPDATE bton_products SET category_id = NULL WHERE category_id = ?", [id]);
+  await executeStatement("DELETE FROM bton_product_categories WHERE id = ?", [id]);
 }
 
 export async function createArticle(input: ArticleInput) {
