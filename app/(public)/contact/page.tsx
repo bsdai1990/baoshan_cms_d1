@@ -93,18 +93,6 @@ export default async function ContactPage() {
                 </div>
               </div>
             )}
-
-            <div className="bg-white rounded-lg shadow-sm p-4">
-              <h3 className="font-semibold text-gray-900 mb-3">Company Location</h3>
-              <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded h-48 flex items-center justify-center">
-                <div className="text-center text-gray-400">
-                  <MapPin size={32} className="mx-auto mb-2 text-blue-400" />
-                  <p className="text-sm">
-                    {settingsMap.company_address ?? "Baoshan District, Shanghai"}
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           <div>
