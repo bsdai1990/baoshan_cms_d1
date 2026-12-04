@@ -249,9 +249,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="bg-slate-50 py-16 text-slate-950">
+      <section className="bg-white py-16 text-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 rounded-[2rem] bg-white p-8 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
+          <div className="grid gap-8 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">Contact</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight">Get in touch with our team</h2>
