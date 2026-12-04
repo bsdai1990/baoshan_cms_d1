@@ -1,75 +1,75 @@
 {
-  "generatedAt": "2026-12-04T06:18:21.651Z",
+  "generatedAt": "2026-12-04T08:13:55.075Z",
   "settings": [
     {
       "id": "30000000-0000-0000-0000-000000000008",
       "key": "about_content",
-      "value": "Baoshan Optical Communication Technology Co., Ltd. specializes in the R&D, production and sales of optical communication products, committed to providing customers with high-quality optical fibers, cables, optical modules and system solutions.",
+      "value": "Shenzhen BTON Communication Co., Ltd is a 17 years manufacturer, specializes in the R&D, production and sales of optical communication products:SFP Transceiver,Media Converter,POE Switch. committed to providing customers with high-quality optical fibers, cables, optical modules and system solutions.",
       "label": "About Us Content",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000004",
       "key": "company_address",
-      "value": "Baoshan District, Shanghai",
+      "value": "shenzhen",
       "label": "Company Address",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000006",
       "key": "company_email",
-      "value": "info@baoshan-optic.com",
+      "value": "sales4@btonnet.com",
       "label": "Email Address",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000003",
       "key": "company_name",
-      "value": "Baoshan Optical Communication Technology Co., Ltd.",
+      "value": "Shenzhen BTON Communication Co., Ltd",
       "label": "Company Name",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000005",
       "key": "company_phone",
-      "value": "021-XXXXXXXX",
+      "value": "+86-13590418442",
       "label": "Contact Phone",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000010",
       "key": "footer_description",
-      "value": "Professional Optical Communication Products and Solutions",
+      "value": "SFP Transceiver,Media Converter,POE Switch,Fiber Video Converter",
       "label": "Footer Description",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000007",
       "key": "icp_number",
       "value": "ICP XXXXXXXXXXX",
       "label": "ICP Filing Number",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000001",
       "key": "site_name",
-      "value": "Baoshan Optical",
+      "value": "Shenzhen BTON Communication Co., Ltd",
       "label": "Site Name",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000002",
       "key": "site_tagline",
-      "value": "Professional Optical Communication Products and Solutions",
+      "value": "Professional Fiber Optical Communication Products and Solutions: SFP Transceiver,Media Converter,POE Switch",
       "label": "Site Tagline",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     },
     {
       "id": "30000000-0000-0000-0000-000000000009",
       "key": "wechat_qrcode",
       "value": null,
       "label": "WeChat QR Code URL",
-      "updated_at": "2026-11-25 08:06:56"
+      "updated_at": "2026-12-04 08:10:34"
     }
   ],
   "navItems": [
