@@ -139,7 +139,7 @@ function extractProductLinks(html, baseUrl) {
   let match;
   while ((match = regex.exec(html))) {
     const url = absoluteUrl(match[1], baseUrl).replace(/#.*$/, "");
-    if (!/\/products\/[^/]+\/\d{4}\//.test(new URL(url).pathname)) continue;
+    if (!/\/products\/[^/]+\/(?:\d+\.html|\d{4}\/)/.test(new URL(url).pathname)) continue;
     links.push(url);
   }
   return Array.from(new Set(links));
@@ -152,7 +152,7 @@ function extractPageLinks(html, baseUrl) {
   while ((match = regex.exec(html))) {
     const url = absoluteUrl(match[1], baseUrl).replace(/#.*$/, "");
     const path = new URL(url).pathname;
-    if (path.startsWith("/products/") && !path.match(/\/\d{4}\//)) {
+    if (path.startsWith("/products/") && !path.match(/\/(?:\d+\.html|\d{4}\/)/)) {
       links.push(url);
     }
   }
