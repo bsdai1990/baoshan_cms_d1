@@ -5,6 +5,8 @@ import { BarChart3, Globe2, MousePointerClick, Search, UsersRound } from "lucide
 import { getTrafficAnalytics } from "@/lib/cms-data";
 
 export const metadata: Metadata = { title: "流量统计 - 后台" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 const rangeOptions = [
   { label: "今天", value: 1 },
@@ -110,6 +112,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const params = (await searchParams) ?? {};
   const days = Number(params.days ?? 30);
   const analytics = await getTrafficAnalytics(days);
+  const updatedAt = new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" });
 
   const moduleRows = analytics.modules.map((row) => ({ ...row, pageType: moduleLabels[row.pageType] ?? row.pageType }));
   const sourceRows = analytics.sources.map((row) => ({ ...row, sourceType: sourceLabels[row.sourceType] ?? row.sourceType }));
@@ -121,6 +124,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">流量统计</h1>
           <p className="mt-1 text-sm text-gray-500">统计网站访问来源、国家、模块和具体产品访问情况。</p>
+          <p className="mt-1 text-xs text-gray-400">最后刷新：{updatedAt}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {rangeOptions.map((option) => (
