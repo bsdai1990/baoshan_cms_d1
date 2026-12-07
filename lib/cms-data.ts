@@ -514,22 +514,22 @@ export async function updateAdminAccount(input: {
   );
   const admin = rows[0];
   if (!admin) {
-    throw new Error("管理员账号不存在");
+    throw new Error("ç®¡çåè´¦å·ä¸å­å¨");
   }
 
   const currentHash = await sha256Hex(`${admin.password_salt}${input.currentPassword}`);
   if (currentHash !== admin.password_hash) {
-    throw new Error("当前密码不正确");
+    throw new Error("å½åå¯ç ä¸æ­£ç¡®");
   }
 
   const nextEmail = input.email.trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(nextEmail)) {
-    throw new Error("请输入有效的邮箱地址");
+    throw new Error("è¯·è¾å¥ææçé®ç®±å°å");
   }
 
   const nextPassword = input.newPassword?.trim();
   if (nextPassword && nextPassword.length < 8) {
-    throw new Error("新密码至少需要 8 位");
+    throw new Error("æ°å¯ç è³å°éè¦ 8 ä½");
   }
 
   const nextSalt = nextPassword ? crypto.randomUUID() : admin.password_salt;
@@ -878,3 +878,134 @@ export async function updateNavItemOrder(updates: Array<{ id: string; sort_order
 
 
 
+type TrafficMetricRow = QueryRow & {
+  label?: string | null;
+  views?: number | null;
+  visitors?: number | null;
+  product_id?: string | null;
+  product_slug?: string | null;
+  product_name?: string | null;
+  page_type?: string | null;
+  source_type?: string | null;
+  search_engine?: string | null;
+  country?: string | null;
+};
+
+function toMetricNumber(value: unknown) {
+  return Number(value ?? 0);
+}
+
+export async function getTrafficAnalytics(days = 30) {
+  const safeDays = [1, 7, 30, 90, 180, 365].includes(days) ? days : 30;
+  const sinceModifier = "-" + safeDays + " days";
+  const params = [sinceModifier];
+
+  const [summaryRows, sourceRows, searchRows, countryRows, moduleRows, topProductRows, dailyRows] = await Promise.all([
+    queryRows<TrafficMetricRow[]>(
+      `SELECT
+         COUNT(*) AS views,
+         COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?)`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT source_type, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?)
+       GROUP BY source_type
+       ORDER BY views DESC`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT COALESCE(search_engine, 'Unknown') AS search_engine, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?) AND source_type = 'search'
+       GROUP BY COALESCE(search_engine, 'Unknown')
+       ORDER BY views DESC
+       LIMIT 10`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT COALESCE(country, 'Unknown') AS country, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?)
+       GROUP BY COALESCE(country, 'Unknown')
+       ORDER BY views DESC
+       LIMIT 20`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT page_type, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?)
+       GROUP BY page_type
+       ORDER BY views DESC`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT
+         v.product_id,
+         COALESCE(bp.slug, p.slug, v.product_slug) AS product_slug,
+         COALESCE(bp.name, p.name, v.product_slug) AS product_name,
+         COUNT(*) AS views,
+         COUNT(DISTINCT v.visitor_hash) AS visitors
+       FROM site_page_views v
+       LEFT JOIN bton_products bp ON bp.id = v.product_id
+       LEFT JOIN products p ON p.id = v.product_id
+       WHERE v.created_at >= datetime('now', ?) AND v.page_type = 'product_detail'
+       GROUP BY v.product_id, COALESCE(bp.slug, p.slug, v.product_slug), COALESCE(bp.name, p.name, v.product_slug)
+       ORDER BY views DESC
+       LIMIT 20`,
+      params
+    ),
+    queryRows<TrafficMetricRow[]>(
+      `SELECT date(created_at) AS label, COUNT(*) AS views, COUNT(DISTINCT visitor_hash) AS visitors
+       FROM site_page_views
+       WHERE created_at >= datetime('now', ?)
+       GROUP BY date(created_at)
+       ORDER BY label ASC`,
+      params
+    ),
+  ]);
+
+  const summary = summaryRows[0] ?? {};
+
+  return {
+    days: safeDays,
+    totalViews: toMetricNumber(summary.views),
+    uniqueVisitors: toMetricNumber(summary.visitors),
+    sources: sourceRows.map((row) => ({
+      sourceType: String(row.source_type ?? "direct"),
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+    searchEngines: searchRows.map((row) => ({
+      searchEngine: String(row.search_engine ?? "Unknown"),
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+    countries: countryRows.map((row) => ({
+      country: String(row.country ?? "Unknown"),
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+    modules: moduleRows.map((row) => ({
+      pageType: String(row.page_type ?? "other"),
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+    topProducts: topProductRows.map((row) => ({
+      productId: row.product_id ? String(row.product_id) : null,
+      slug: row.product_slug ? String(row.product_slug) : null,
+      name: row.product_name ? String(row.product_name) : "Unknown Product",
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+    daily: dailyRows.map((row) => ({
+      date: String(row.label ?? ""),
+      views: toMetricNumber(row.views),
+      visitors: toMetricNumber(row.visitors),
+    })),
+  };
+}

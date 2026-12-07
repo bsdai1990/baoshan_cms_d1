@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  BarChart3,
   Globe,
   Image as ImageIcon,
   LayoutDashboard,
@@ -11,14 +12,15 @@ import {
   Newspaper,
   Package,
   RefreshCw,
-  Tags,
   Settings,
+  Tags,
 } from "lucide-react";
 
 import { requestAdmin } from "@/lib/admin-api";
 
 const navItems = [
   { href: "/admin/dashboard", icon: LayoutDashboard, label: "仪表盘" },
+  { href: "/admin/analytics", icon: BarChart3, label: "流量统计" },
   { href: "/admin/products", icon: Package, label: "产品管理" },
   { href: "/admin/product-categories", icon: Tags, label: "产品类目" },
   { href: "/admin/news", icon: Newspaper, label: "新闻管理" },
@@ -90,4 +92,3 @@ export default function AdminSidebar() {
     </aside>
   );
 }
-
